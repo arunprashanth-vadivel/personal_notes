@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Search</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pico{width:20px;height:20px}
+.prow{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 4px;border-bottom:1px solid var(--border)}
+.pbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--text)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="flex: none; padding: 16px 12px 10px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--border)">
+    <div style="display: flex; align-items: center; gap: 4px">
+      <a href="PhoneHome.dc.html" class="pbtn" aria-label="Back"><svg class="ico pico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+      <label style="flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border)">
+        <svg class="ico pico" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" value="{{q}}" onChange="{{onQ}}" aria-label="Search notes" placeholder="Search notes" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px">
+      </label>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto">
+      <span class="chip chip-accent" style="height: 32px; padding: 0 12px">All</span><span class="chip" style="height: 32px; padding: 0 12px">Pages</span><span class="chip" style="height: 32px; padding: 0 12px">Tasks</span><span class="chip" style="height: 32px; padding: 0 12px">Photos</span><span class="chip" style="height: 32px; padding: 0 12px">#tags</span>
+    </div>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 24px">
+    <sc-if value="{{noQuery}}" hint-placeholder-val="{{ false }}">
+      <h2 class="muted" style="margin: 12px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">Recent searches</h2>
+      <sc-for list="{{recent}}" as="r" hint-placeholder-count="3"><button type="button" class="prow" onClick="{{r.pick}}" style="width: 100%; border-left: 0; border-right: 0; border-top: 0; background: transparent; text-align: left; font-size: 15px"><svg class="ico pico" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>{{r.t}}</button></sc-for>
+    </sc-if>
+    <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ true }}">
+      <h2 class="muted" style="margin: 12px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">{{count}} results</h2>
+      <sc-for list="{{res}}" as="r" hint-placeholder-count="4">
+        <a href="PhoneReading.dc.html" class="prow">
+          <span style="width: 10px; height: 10px; border-radius: 3px; background: {{r.color}}; flex: none"></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 500; font-size: 15px">{{r.title}}</span>
+            <span class="muted" style="font-size: 13px">{{r.pre}}<mark style="background: var(--hl); color: var(--hl-text); border-radius: 3px; padding: 0 2px">{{r.m}}</mark>{{r.post}}</span>
+          </span>
+        </a>
+      </sc-for>
+      <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="muted" style="text-align: center; margin: 40px 0">Nothing matches “{{q}}”.</p></sc-if>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"amoled","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { q: 'goa' };
+  renderVals() {
+    const q = this.state.q;
+    const ql = q.trim().toLowerCase();
+    const all = [
+      { title: 'Trip to Goa', text: 'Flights, beach resort and the Goa to-do list', color: '#EC4899' },
+      { title: 'Holiday ideas 2027', text: 'Kerala in March, maybe Goa again in winter', color: '#EC4899' },
+      { title: 'Packing checklist', text: 'Sunscreen, chargers, Goa ferry tickets', color: '#EC4899' },
+      { title: 'Weekly sync – Dec 2', text: 'Release status, hiring and design review', color: '#7C5CFF' },
+      { title: 'Grocery list', text: 'Milk, bread, coffee beans and bananas', color: '#A8A29E' },
+      { title: 'CRDTs explained', text: 'How laptop and phone stay in sync without conflicts', color: '#10B981' }
+    ];
+    const res = ql ? all.filter((p) => (p.title + ' ' + p.text).toLowerCase().includes(ql)).map((p) => {
+      const i = p.text.toLowerCase().indexOf(ql);
+      return i < 0 ? { title: p.title, color: p.color, pre: p.text, m: '', post: '' } : { title: p.title, color: p.color, pre: p.text.slice(0, i), m: p.text.slice(i, i + ql.length), post: p.text.slice(i + ql.length) };
+    }) : [];
+    return {
+      theme: this.props.theme || 'amoled',
+      q, onQ: (e) => this.setState({ q: e.target.value }),
+      noQuery: !ql, hasQuery: !!ql, res, count: res.length, none: !!ql && res.length === 0,
+      recent: ['goa', 'sync', 'budget'].map((t) => ({ t, pick: () => this.setState({ q: t }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

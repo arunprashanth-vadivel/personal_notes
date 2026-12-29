@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Share notebook</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.mem{display:flex;align-items:center;gap:12px;min-height:52px}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; position: relative; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="shared" hint-size="248px,844px"></dc-import></div>
+  <main aria-hidden="true" class="dots" style="flex: 999 1 560px; padding: 40px 64px">
+    <div style="width: 360px; height: 36px; border-radius: 8px; background: var(--surface-2)"></div>
+    <div style="margin-top: 24px; width: 420px; height: 200px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border)"></div>
+  </main>
+</div>
+
+<div class="scrim"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="sh-h" class="panel" style="position: absolute; left: 50%; top: 80px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow), 0 30px 80px rgba(0,0,0,.35)">
+  <div style="display: flex; align-items: flex-start; gap: 12px">
+    <span style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg,#EC4899,#F97316); flex: none"></span>
+    <div style="flex: 1"><h1 id="sh-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Share “Trip planning”</h1><p class="muted" style="margin: 2px 0 0; font-size: 13px">8 pages · still end-to-end encrypted for everyone</p></div>
+    <a href="Main.dc.html" class="icon-btn" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <label for="sh-email" style="position: absolute; left: -9999px">Email address</label>
+    <input id="sh-email" class="field" type="email" value="{{email}}" onChange="{{onEmail}}" placeholder="Add people by Gmail address" style="flex: 1 1 220px; width: auto">
+    <select class="field" aria-label="Role" value="{{role}}" onChange="{{onRole}}" style="width: 120px"><option value="Editor">Editor</option><option value="Viewer">Viewer</option></select>
+    <button type="button" class="btn" onClick="{{invite}}">Invite</button>
+  </div>
+  <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p style="margin: -10px 0 0; font-size: 13px; color: var(--danger)">Enter a full email address, like name@gmail.com.</p></sc-if>
+
+  <div style="display: flex; flex-direction: column">
+    <div class="muted" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding-bottom: 4px">People with access</div>
+    <sc-for list="{{members}}" as="m" hint-placeholder-count="3">
+      <div class="mem">
+        <span class="av" style="width: 36px; height: 36px; background: {{m.color}}; color: #1C1917; border: 0">{{m.initial}}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500">{{m.name}}</span><span class="muted" style="font-size: 12px">{{m.status}}</span></span>
+        <span class="chip">{{m.role}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; gap: 12px; padding: 14px; border-radius: 12px; background: var(--surface-2); font-size: 13px">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--accent); margin-top: 1px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 6px"><span><b>Optional safety check.</b> Ask Meera to read you her code. If it matches, nobody swapped keys in between.</span><code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; font-weight: 600; letter-spacing: .06em">7D3E · 21AF · C908</code></div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+    <span class="muted" style="flex: 1; font-size: 12px; min-width: 200px">Invitees install Personal Notes and sign in with their own Google account. Removing someone changes the notebook's key so they can't read new changes.</span>
+    <button type="button" class="btn-2 btn-sm">Email invite link</button>
+    <a href="Shared.dc.html" class="btn btn-sm">Done</a>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, email: '', role: 'Editor', err: false, extra: [] };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const COLORS = ['#A7F3D0', '#BFDBFE', '#FDE68A', '#FBCFE8'];
+    const base = [
+      { name: 'You', status: 'Owner · you@gmail.com', role: 'Owner', initial: 'Y', color: '#C4B8FF' },
+      { name: 'Meera', status: 'Joined 30 Nov · online now', role: 'Editor', initial: 'M', color: '#FDBA74' },
+      { name: 'Dad', status: 'Joined 1 Dec', role: 'Viewer', initial: 'D', color: '#99F6E4' }
+    ];
+    const members = base.concat(this.state.extra);
+    const invite = () => {
+      const e = this.state.email.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { this.setState({ err: true }); return; }
+      const n = e.split('@')[0];
+      this.setState({ email: '', err: false, extra: this.state.extra.concat([{ name: n, status: 'Invited · waiting for them to sign in', role: this.state.role, initial: n.charAt(0).toUpperCase(), color: COLORS[this.state.extra.length % 4] }]) });
+    };
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }), members,
+      email: this.state.email, onEmail: (e) => this.setState({ email: e.target.value, err: false }),
+      role: this.state.role, onRole: (e) => this.setState({ role: e.target.value }),
+      err: this.state.err, invite
+    };
+  }
+}
+</script>
+</body>
+</html>

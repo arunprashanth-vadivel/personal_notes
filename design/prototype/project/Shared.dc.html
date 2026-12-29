@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Shared page with comments</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.box{position:absolute;box-sizing:border-box;padding:16px 20px;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.cmark{background:rgba(249,115,22,.22);border-bottom:2px solid #F97316;border-radius:2px}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="shared" hint-size="248px,844px"></dc-import></div>
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <div style="min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px; box-sizing: border-box; border-bottom: 1px solid var(--border); background: var(--surface)">
+      <span class="muted" style="font-size: 13px">Trip planning ›</span><b>Trip to Goa</b>
+      <span class="chip chip-accent" style="margin-left: 4px">Shared · 3 people</span>
+      <div style="margin-left: auto; display: flex; align-items: center">
+        <span class="av" title="You" style="background: var(--grad); color: #05060A">Y</span>
+        <span class="av" title="Meera is editing" style="margin-left: -8px; background: #F97316; color: #1C1917; box-shadow: 0 0 0 2px #F97316">M</span>
+        <span class="av" title="Dad is viewing" style="margin-left: -8px; background: #99F6E4; color: #1C1917">D</span>
+      </div>
+      <a href="Share.dc.html" class="btn btn-sm">Share</a>
+      <button type="button" class="{{cmtBtn}}" onClick="{{togglePanel}}" aria-pressed="{{panel}}" aria-label="Comments" style="position: relative"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span style="position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; border-radius: 8px; background: #F97316; color: #1C1917; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{openCount}}</span></button>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 780px">
+      <div class="dots" style="flex: 999 1 480px; min-width: 0; position: relative; overflow: auto">
+        <div style="position: relative; width: 760px; height: 760px">
+          <h1 style="position: absolute; left: 56px; top: 24px; margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Trip to Goa</h1>
+          <div class="muted" style="position: absolute; left: 56px; top: 70px; font-size: 13px">12–15 Dec · Meera edited 1 min ago</div>
+
+          <div class="box" style="left: 40px; top: 112px; width: 360px">
+            <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Travel</h2>
+            <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7"><li>Flight 07:10, seats 14A/B</li><li>Train backup: Konkan Kanya</li><li><span class="cmark">Airport pickup at 09:30</span></li></ul>
+          </div>
+          <div class="box" style="left: 424px; top: 112px; width: 300px; box-shadow: 0 0 0 2px #F97316, var(--shadow)">
+            <span style="position: absolute; left: -2px; top: -24px; padding: 2px 8px; border-radius: 6px 6px 6px 0; background: #F97316; color: #1C1917; font-size: 12px; font-weight: 600">Meera</span>
+            <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Stay</h2>
+            <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7"><li>Beach resort, 3 nights</li><li>Homestay option in Assagao<span aria-hidden="true" style="display: inline-block; width: 2px; height: 17px; margin-left: 1px; vertical-align: -3px; background: #F97316"></span></li></ul>
+          </div>
+          <div class="box" style="left: 40px; top: 320px; width: 360px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 600">To do</h2>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" class="check">Book hotel</label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" class="check" checked><span class="done">Pack bags</span></label>
+            <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" class="check"><span class="cmark">Rent a scooter</span></label>
+          </div>
+          <div class="box" style="left: 424px; top: 300px; width: 300px">
+            <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Budget</h2>
+            <div style="font-size: 15px; line-height: 1.7">Total ₹30,000<br>Flights ₹9,500 · Stay ₹12,000</div>
+          </div>
+          <div role="img" aria-label="Dad's cursor" style="position: absolute; left: 560px; top: 470px; display: flex; align-items: flex-start; gap: 2px">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z" fill="#2DD4BF" stroke="#FFFFFF" stroke-width="1.5"></path></svg>
+            <span style="margin-top: 14px; padding: 2px 8px; border-radius: 6px; background: #2DD4BF; color: #1C1917; font-size: 12px; font-weight: 600">Dad · viewing</span>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{panel}}" hint-placeholder-val="{{ true }}">
+        <aside aria-label="Comments" style="flex: 0 0 340px; box-sizing: border-box; padding: 16px; border-left: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Comments</h2><span class="muted" style="font-size: 12px">{{openCount}} open</span></div>
+          <sc-for list="{{threads}}" as="t" hint-placeholder-count="2">
+            <article class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; opacity: {{t.op}}">
+              <div class="muted" style="font-size: 12px; border-left: 3px solid #F97316; padding-left: 8px">“{{t.quote}}”</div>
+              <sc-for list="{{t.msgs}}" as="m" hint-placeholder-count="2">
+                <div style="display: flex; gap: 10px"><span class="av" style="width: 26px; height: 26px; font-size: 11px; background: {{m.color}}; color: #1C1917; border: 0">{{m.i}}</span><div style="flex: 1; min-width: 0"><div style="font-size: 13px"><b>{{m.who}}</b> <span class="muted">{{m.when}}</span></div><div style="font-size: 14px">{{m.text}}</div></div></div>
+              </sc-for>
+              <sc-if value="{{t.open}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; gap: 8px"><input class="field" aria-label="Reply" placeholder="Reply…" value="{{t.draft}}" onChange="{{t.onDraft}}" style="height: 34px; font-size: 13px"><button type="button" class="btn-2 btn-sm" onClick="{{t.send}}">Send</button></div>
+                <button type="button" onClick="{{t.resolve}}" style="align-self: flex-start; border: 0; background: transparent; padding: 0; color: var(--accent); font-weight: 600; font-size: 13px">Resolve</button>
+              </sc-if>
+              <sc-if value="{{t.closed}}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12px">Resolved by you</span></sc-if>
+            </article>
+          </sc-for>
+          <p class="muted" style="margin: auto 0 0; font-size: 12px">Comments are encrypted like the page. Type @ to mention someone.</p>
+        </aside>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = {
+    theme: null, panel: true, drafts: {}, resolved: {},
+    threads: [
+      { id: 'a', quote: 'Airport pickup at 09:30', msgs: [{ who: 'Meera', i: 'M', color: '#FDBA74', when: '10 min ago', text: 'Flight lands 08:55. Is 09:30 enough time for bags?' }] },
+      { id: 'b', quote: 'Rent a scooter', msgs: [{ who: 'Dad', i: 'D', color: '#99F6E4', when: '1 h ago', text: '@You please get helmets too.' }, { who: 'You', i: 'Y', color: '#C4B8FF', when: '50 min ago', text: 'Yes, the shop includes two.' }] }
+    ]
+  };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const st = this.state;
+    const threads = st.threads.map((t) => {
+      const open = !st.resolved[t.id];
+      return {
+        quote: t.quote, msgs: t.msgs, open, closed: !open, op: open ? 1 : 0.6,
+        draft: st.drafts[t.id] || '',
+        onDraft: (e) => this.setState({ drafts: Object.assign({}, this.state.drafts, { [t.id]: e.target.value }) }),
+        send: () => {
+          const text = (this.state.drafts[t.id] || '').trim();
+          if (!text) return;
+          this.setState({
+            threads: this.state.threads.map((x) => x.id === t.id ? Object.assign({}, x, { msgs: x.msgs.concat([{ who: 'You', i: 'Y', color: '#C4B8FF', when: 'now', text }]) }) : x),
+            drafts: Object.assign({}, this.state.drafts, { [t.id]: '' })
+          });
+        },
+        resolve: () => this.setState({ resolved: Object.assign({}, this.state.resolved, { [t.id]: true }) })
+      };
+    });
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }), threads,
+      openCount: threads.filter((t) => t.open).length,
+      panel: st.panel, cmtBtn: st.panel ? 'icon-btn nav-active' : 'icon-btn',
+      togglePanel: () => this.setState({ panel: !this.state.panel })
+    };
+  }
+}
+</script>
+</body>
+</html>

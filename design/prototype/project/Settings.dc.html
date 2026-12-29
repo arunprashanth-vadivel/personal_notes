@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.srow{display:flex;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid var(--border)}
+.srow:first-of-type{border-top:0}
+.sname{font-weight:500}
+.sdesc{font-size:13px;color:var(--muted)}
+.meter{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.thm{flex:1 1 140px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;border:1.5px solid var(--border);background:transparent;text-align:left;cursor:pointer}
+.thm[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--ring)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="settings" hint-size="248px,844px"></dc-import></div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <nav aria-label="Settings sections" style="flex: 0 0 220px; display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0 0 12px 10px; font-size: 28px; line-height: 36px; font-weight: 600">Settings</h1>
+        <sc-for list="{{secs}}" as="s" hint-placeholder-count="8">
+          <button type="button" class="{{s.cls}}" aria-current="{{s.on}}" onClick="{{s.pick}}">{{s.label}}</button>
+        </sc-for>
+      </nav>
+
+      <section style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <sc-if value="{{is.appearance}}" hint-placeholder-val="{{ true }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Appearance</h2>
+          <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+            <div class="sname">Theme</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <sc-for list="{{themes}}" as="t" hint-placeholder-count="4">
+                <button type="button" class="thm" aria-pressed="{{t.on}}" onClick="{{t.pick}}">
+                  <span style="height: 64px; border-radius: 8px; background: {{t.bg}}; border: 1px solid rgba(128,128,128,.25); display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box; gap: 6px"><span style="width: 40%; height: 10px; border-radius: 3px; background: {{t.bar}}"></span><span style="width: 18px; height: 10px; border-radius: 3px; background: linear-gradient(135deg,#7C5CFF,#22D3EE)"></span></span>
+                  <span style="font-weight: 600; font-size: 14px">{{t.name}}</span><span class="muted" style="font-size: 12px; margin-top: -6px">{{t.note}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="srow"><div style="flex: 1"><div class="sname">Accent color</div><div class="sdesc">Used for selection, links and focus rings</div></div>
+              <div style="display: flex; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #7C5CFF; box-shadow: var(--ring)"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #3B82F6"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #14B8A6"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #F97316"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #EC4899"></span></div></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Note font</div><div class="sdesc">Interface always uses Inter</div></div>
+              <div class="seg"><button type="button" aria-pressed="true">Inter</button><button type="button" aria-pressed="false" style="font-family: Georgia, serif">Serif</button><button type="button" aria-pressed="false" style="font-family: ui-monospace, monospace">Mono</button></div></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Glass sidebar</div><div class="sdesc">Translucent Mica background on Windows 11</div></div><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="Glass sidebar"><span></span></button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Reduce motion</div><div class="sdesc">Follows your Windows setting</div></div><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Reduce motion"><span></span></button></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is.security}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Security</h2>
+          <div class="panel">
+            <div class="srow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div style="flex: 1"><div class="sname">End-to-end encryption is on</div><div class="sdesc">AES-256-GCM · key from your passphrase with Argon2id · Google sees only locked data</div></div></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Notes passphrase</div><div class="sdesc">Changing it re-locks your key on every device. Your notes don't need re-uploading.</div></div><button type="button" class="btn-2 btn-sm">Change</button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Recovery key</div><div class="sdesc">Last confirmed saved 2 Dec 2026</div></div><button type="button" class="btn-2 btn-sm">Show</button><button type="button" class="btn-2 btn-sm">Make a new one</button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Lock with Windows Hello</div><div class="sdesc">Ask for your fingerprint or PIN when the app opens</div></div><button type="button" class="toggle" role="switch" aria-checked="{{hello}}" onClick="{{tHello}}" aria-label="Lock with Windows Hello"><span></span></button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Lock after</div><div class="sdesc">When the laptop is idle</div></div><select class="field" aria-label="Lock after" style="width: 160px; height: 36px"><option>5 minutes</option><option>15 minutes</option><option>1 hour</option><option>Never</option></select></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is.devices}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Devices</h2>
+          <div class="panel">
+            <sc-for list="{{devices}}" as="d" hint-placeholder-count="3">
+              <div class="srow">
+                <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{d.isPhone}}" hint-placeholder-val="{{ false }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg></sc-if><sc-if value="{{d.isLaptop}}" hint-placeholder-val="{{ true }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="12" x="3" y="4" rx="2"></rect><path d="M2 20h20"></path></svg></sc-if></span>
+                <div style="flex: 1"><div class="sname">{{d.name}}</div><div class="sdesc">{{d.meta}}</div></div>
+                <span class="chip" style="color: {{d.stateColor}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{d.stateColor}}"></span>{{d.state}}</span>
+                <sc-if value="{{d.canForget}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn-2 btn-sm" style="color: var(--danger)">Forget</button></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <p class="muted" style="margin: 0; font-size: 13px">Forgetting a device removes its copies from your Drive. To stop it signing in, also remove the app at Google Account › Security › Third-party connections.</p>
+        </sc-if>
+
+        <sc-if value="{{is.sync}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Sync &amp; storage</h2>
+          <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; align-items: center; gap: 10px"><span class="pulse" style="width: 10px; height: 10px; border-radius: 50%; background: var(--live)"></span><b>Live</b><span class="muted">· changes reach your phone in about 0.3 s</span><button type="button" class="btn-2 btn-sm" style="margin-left: auto">Sync now <kbd>F5</kbd></button></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Live channel (Firebase free plan) · stored</span><span class="muted">41 MB of 1 GB</span></div><div class="meter"><span style="display: block; width: 4%; height: 100%; background: var(--live)"></span></div></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Live channel · downloaded this month</span><span class="muted">380 MB of 10 GB</span></div><div class="meter"><span style="display: block; width: 4%; height: 100%; background: var(--live)"></span></div></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Google Drive (shared with your other files)</span><span class="muted">1.2 of 15 GB</span></div><div class="meter"><span style="display: block; width: 8%; height: 100%; background: var(--grad)"></span></div></div>
+            <p class="muted" style="margin: 0; font-size: 13px">You'll get a warning at 80%. If a free limit is ever reached, sync slows to Drive-only (5–15 s). Nothing is lost and nothing is ever charged.</p>
+          </div>
+          <div class="panel">
+            <div class="srow"><div style="flex: 1"><div class="sname">Available offline</div><div class="sdesc">Notebooks kept fully on this laptop</div></div><span class="chip">All 4</span></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Keep version history for</div><div class="sdesc">Local snapshots plus Drive revisions</div></div><select class="field" aria-label="Keep version history for" style="width: 160px; height: 36px"><option>90 days</option><option>1 year</option><option>Forever</option></select></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is.account}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Account</h2>
+          <div class="panel">
+            <div class="srow"><span class="av" style="width: 44px; height: 44px; background: var(--grad); color: #05060A; border: 0; font-size: 16px">Y</span><div style="flex: 1"><div class="sname">you@gmail.com</div><div class="sdesc">Google account · Drive app folder + Firebase live channel</div></div><button type="button" class="btn-2 btn-sm">Sign out</button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Your sharing identity</div><div class="sdesc">Safety code people can compare when you share a notebook</div></div><code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; padding: 4px 8px; border-radius: 6px; background: var(--surface-2)">4F2A · 9C1E · 77B0</code></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is.backup}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Import, export &amp; backup</h2>
+          <div class="panel">
+            <div class="srow"><div style="flex: 1"><div class="sname">Full backup (.zip)</div><div class="sdesc">Every notebook as Markdown + attachments, encrypted with your passphrase</div></div><button type="button" class="btn btn-sm">Download backup</button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Export a notebook</div><div class="sdesc">Markdown, HTML or PDF</div></div><button type="button" class="btn-2 btn-sm">Export…</button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Import</div><div class="sdesc">Markdown folders, OPML mind maps</div></div><button type="button" class="btn-2 btn-sm">Import…</button></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is.ai}}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">AI assistant</h2>
+          <div class="panel">
+            <div class="srow"><div style="flex: 1"><div class="sname">Use a local AI model</div><div class="sdesc">Summaries, action items, mind maps from text. Runs only on this laptop; your notes never leave it. Off by default.</div></div><button type="button" class="toggle" role="switch" aria-checked="{{ai}}" onClick="{{tAi}}" aria-label="Use a local AI model"><span></span></button></div>
+            <div class="srow"><div style="flex: 1"><div class="sname">Model</div><div class="sdesc">Free, open-source, about 4 GB download</div></div><span class="chip">{{aiState}}</span></div>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, sec: 'appearance', hello: true, ai: false };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const sec = this.state.sec;
+    const list = [['account','Account'],['security','Security'],['devices','Devices'],['sync','Sync & storage'],['appearance','Appearance'],['backup','Import, export & backup'],['ai','AI assistant']];
+    const secs = list.map((l) => ({ label: l[1], on: sec === l[0] ? 'page' : 'false', cls: sec === l[0] ? 'row nav-active' : 'row', pick: () => this.setState({ sec: l[0] }) }));
+    const is = {}; list.forEach((l) => { is[l[0]] = sec === l[0]; });
+    const tdefs = [['light','Light','Warm paper','#FAFAF9','#E7E5E4'],['dark','Dark','Deep slate','#0F1117','#262B38'],['aurora','Aurora','Signature glow','#0A0C14','#33306B'],['amoled','AMOLED','True black','#000000','#1F1F27']];
+    const themes = tdefs.map((t) => ({ name: t[1], note: t[2], bg: t[3], bar: t[4], on: theme === t[0], pick: () => this.setState({ theme: t[0] }) }));
+    const devices = [
+      { isLaptop: true, isPhone: false, name: 'This laptop · Windows 11', meta: 'Added 2 Dec 2026 · last sync just now', state: 'Online', stateColor: 'var(--live)', canForget: false },
+      { isLaptop: false, isPhone: true, name: 'Phone · Android 16', meta: 'Added 2 Dec 2026 · last sync 4 min ago', state: 'Online', stateColor: 'var(--live)', canForget: true },
+      { isLaptop: true, isPhone: false, name: 'Old laptop', meta: 'Last sync 3 weeks ago', state: 'Offline', stateColor: 'var(--muted)', canForget: true }
+    ];
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }), secs, is, themes, devices,
+      hello: this.state.hello, tHello: () => this.setState({ hello: !this.state.hello }),
+      ai: this.state.ai, tAi: () => this.setState({ ai: !this.state.ai }), aiState: this.state.ai ? 'Downloading… 12%' : 'Not downloaded'
+    };
+  }
+}
+</script>
+</body>
+</html>

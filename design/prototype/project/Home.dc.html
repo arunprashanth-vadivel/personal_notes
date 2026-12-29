@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--sidebar:#F3F2EF;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.10);--active:rgba(107,78,255,.10);--active-text:#4A2FD9;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#D6D3D1;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--ring:0 0 0 1px #6B4EFF,0 0 0 4px rgba(107,78,255,.18);--live:#15803D;--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--heat0:#EEEDEA;--heat1:#D9D2FF;--heat2:#A996FF;--heat3:#6B4EFF;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--sidebar:#13161F;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--active:rgba(160,140,255,.14);--active-text:#C4B8FF;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#2A3040;--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--ring:0 0 0 1px #A08CFF,0 0 0 4px rgba(160,140,255,.22);--live:#4ADE80;--heat0:#1E2230;--heat1:#3A3470;--heat2:#6B4EFF;--heat3:#A08CFF}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--sidebar:rgba(17,21,38,.78);--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.18);--active:linear-gradient(90deg,rgba(124,92,255,.34),rgba(34,211,238,.14));--active-text:#FFFFFF;--btn:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--on-btn:#05060A;--dot:#262C45;--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--ring:0 0 0 1px rgba(34,211,238,.75),0 0 22px rgba(124,92,255,.45);--live:#4ADE80;--heat0:#191E33;--heat1:#33306B;--heat2:#5B5BD6;--heat3:#22D3EE}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--sidebar:#050507;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--active:rgba(160,140,255,.16);--active-text:#C4B8FF;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#1C1C24;--shadow:0 0 0 1px #1F1F27;--ring:0 0 0 1px #A08CFF,0 0 0 4px rgba(160,140,255,.22);--live:#4ADE80;--heat0:#141419;--heat1:#2E2A5A;--heat2:#6B4EFF;--heat3:#A08CFF}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:8px;font-size:14px;border:0;background:transparent;width:100%;box-sizing:border-box;text-align:left;color:var(--text)}
+.row:hover,.hov:hover{background:var(--surface-2)}
+.label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:16px 10px 6px}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0;background:transparent;color:var(--muted)}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.seg button{height:28px;min-width:30px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:0;background:transparent;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.nav-active{background:var(--active);color:var(--active-text);font-weight:600}
+.nav-active:hover{background:var(--active)}
+.card{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.card:hover{transform:translateY(-3px)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.check{width:16px;height:16px;margin:0;accent-color:#6B4EFF;flex:none}
+.done{text-decoration:line-through;color:var(--muted)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.4s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+
+<header style="min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 16px; box-sizing: border-box; border-bottom: 1px solid var(--border); background: var(--surface)">
+  <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; min-width: 216px">
+    <span style="width: 28px; height: 28px; border-radius: 8px; background: var(--grad); display: flex; align-items: center; justify-content: center; color: #05060A"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+    <span style="font-weight: 600; font-size: 15px">Personal Notes</span>
+  </a>
+  <a href="Palette.dc.html" style="flex: 1 1 280px; max-width: 520px; height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: 14px">
+    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+    <span style="flex: 1; text-align: left">Search or jump to…</span>
+    <kbd style="font: 500 12px Inter, sans-serif; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted)">Ctrl P</kbd>
+  </a>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; color: var(--muted)">
+      <span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px rgba(74,222,128,.18)"></span>
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span>Live · encrypted</span>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" aria-label="Light theme" aria-pressed="{{isLight}}" onClick="{{setLight}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+      <button type="button" aria-label="Dark theme" aria-pressed="{{isDark}}" onClick="{{setDark}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+      <button type="button" aria-label="Aurora theme" aria-pressed="{{isAurora}}" onClick="{{setAurora}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg></button>
+      <button type="button" aria-label="AMOLED black theme" aria-pressed="{{isAmoled}}" onClick="{{setAmoled}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" style="fill: currentColor"></circle></svg></button>
+    </div>
+    <a href="Settings.dc.html" class="icon-btn" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg></a>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+
+  <nav aria-label="Notebooks" style="flex: 0 0 248px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 2px; background: var(--sidebar); border-right: 1px solid var(--border); backdrop-filter: blur(24px)">
+    <a href="Home.dc.html" class="row nav-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>Home</a>
+    <button type="button" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg>Favorites</button>
+    <button type="button" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Recent</button>
+    <button type="button" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>Quick Notes<span style="margin-left: auto; font-size: 12px; color: var(--muted)">4</span></button>
+    <div class="label">Notebooks</div>
+    <a href="Main.dc.html" class="row"><span style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg,#7C5CFF,#3B82F6)"></span>Work</a>
+    <a href="Main.dc.html" class="row"><span style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg,#F59E0B,#F43F5E)"></span>Personal</a>
+    <a href="Main.dc.html" class="row"><span style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg,#10B981,#06B6D4)"></span>Study</a>
+    <a href="Main.dc.html" class="row"><span style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg,#EC4899,#F97316)"></span>Trip planning</a>
+    <button type="button" class="row" style="color: var(--muted)"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New notebook</button>
+    <div class="label">Explore</div>
+    <a href="MindMap.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>Mind maps</a>
+    <a href="Graph.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path></svg>Graph</a>
+    <a href="Calendar.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendar &amp; timeline</a>
+    <a href="Tasks.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Tasks<span style="margin-left: auto; font-size: 12px; color: var(--muted)">7</span></a>
+    <a href="Flashcards.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Flashcards<span style="margin-left: auto; font-size: 12px; color: var(--muted)">12 due</span></a>
+    <a href="Insights.dc.html" class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Insights</a>
+    <div style="margin-top: auto; padding-top: 16px">
+      <a href="Trash.dc.html" class="row" style="color: var(--muted)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Trash</a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 40px 48px">
+    <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <div style="font-size: 13px; color: var(--muted)">Tuesday, 2 December</div>
+          <h1 style="margin: 4px 0 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em">Good morning</h1>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a href="Main.dc.html" style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 10px; background: var(--btn); color: var(--on-btn); font-weight: 600"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New page</a>
+          <button type="button" class="hov" style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 500"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>Quick note</button>
+          <button type="button" class="hov" style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 500"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Today's journal</button>
+        </div>
+      </div>
+
+      <section aria-labelledby="nb-h" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 id="nb-h" style="margin: 0; font-size: 16px; font-weight: 600">Notebooks</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+          <a href="Main.dc.html" class="card panel" style="overflow: hidden; display: flex; flex-direction: column">
+            <span style="height: 92px; background: linear-gradient(135deg,#7C5CFF,#3B82F6); display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; color: #FFFFFF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><rect width="20" height="14" x="2" y="7" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
+            <span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Work</span><span style="font-size: 13px; color: var(--muted)">13 pages · edited 2 min ago</span></span>
+          </a>
+          <a href="Main.dc.html" class="card panel" style="overflow: hidden; display: flex; flex-direction: column">
+            <span style="height: 92px; background: linear-gradient(135deg,#F59E0B,#F43F5E); display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; color: #FFFFFF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></span>
+            <span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Personal</span><span style="font-size: 13px; color: var(--muted)">27 pages · yesterday</span></span>
+          </a>
+          <a href="Main.dc.html" class="card panel" style="overflow: hidden; display: flex; flex-direction: column">
+            <span style="height: 92px; background: linear-gradient(135deg,#10B981,#06B6D4); display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; color: #FFFFFF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+            <span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Study</span><span style="font-size: 13px; color: var(--muted)">42 pages · 12 cards due</span></span>
+          </a>
+          <a href="MindMap.dc.html" class="card panel" style="overflow: hidden; display: flex; flex-direction: column">
+            <span style="height: 92px; background: linear-gradient(135deg,#EC4899,#F97316); display: flex; align-items: flex-end; justify-content: space-between; padding: 12px; box-sizing: border-box; color: #FFFFFF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg><span style="display: flex"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; color: #9D174D; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">You</span><span style="width: 24px; height: 24px; margin-left: -6px; border-radius: 50%; background: #1C1917; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box">M</span></span></span>
+            <span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Trip planning</span><span style="font-size: 13px; color: var(--muted)">8 pages · shared with Meera</span></span>
+          </a>
+          <button type="button" class="card hov" style="min-height: 150px; border-radius: 16px; border: 1.5px dashed var(--border); background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 500"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New notebook</button>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <section aria-labelledby="recent-h" class="panel" style="flex: 999 1 420px; min-width: 0; padding: 20px 12px 12px">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px">
+            <h2 id="recent-h" style="margin: 0; font-size: 16px; font-weight: 600">Recent pages</h2>
+            <span style="font-size: 13px; color: var(--muted)">From both devices</span>
+          </div>
+          <sc-for list="{{recent}}" as="p" hint-placeholder-count="6">
+            <a href="Main.dc.html" class="hov" style="display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 10px">
+              <span style="width: 10px; height: 10px; border-radius: 3px; flex: none; background: {{p.color}}"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+                <span style="font-weight: 500">{{p.title}}</span>
+                <span style="font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.where}} · {{p.snippet}}</span>
+              </span>
+              <span style="font-size: 12px; color: var(--muted); white-space: nowrap">{{p.when}}</span>
+            </a>
+          </sc-for>
+        </section>
+
+        <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section aria-labelledby="today-h" class="panel" style="padding: 18px 20px">
+            <h2 id="today-h" style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Due this week</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; align-items: center; gap: 10px"><input type="checkbox" class="check" id="h1" checked="{{c1}}" onChange="{{toggle1}}"><label for="h1" class="{{cls1}}" style="flex: 1">Send slides to the team</label><span style="font-size: 12px; color: var(--muted)">Thu</span></div>
+              <div style="display: flex; align-items: center; gap: 10px"><input type="checkbox" class="check" id="h2" checked="{{c2}}" onChange="{{toggle2}}"><label for="h2" class="{{cls2}}" style="flex: 1">Book hotel in Goa</label><span style="font-size: 12px; color: var(--muted)">Fri</span></div>
+              <div style="display: flex; align-items: center; gap: 10px"><input type="checkbox" class="check" id="h3" checked="{{c3}}" onChange="{{toggle3}}"><label for="h3" class="{{cls3}}" style="flex: 1">Pay electricity bill</label><span style="font-size: 12px; color: var(--muted)">Sat</span></div>
+            </div>
+          </section>
+
+          <section aria-labelledby="streak-h" class="panel" style="padding: 18px 20px">
+            <div style="display: flex; align-items: baseline; justify-content: space-between">
+              <h2 id="streak-h" style="margin: 0; font-size: 16px; font-weight: 600">Writing streak</h2>
+              <span style="font-size: 13px; color: var(--muted)"><b style="color: var(--text)">9 days</b></span>
+            </div>
+            <div role="img" aria-label="Activity over the last 12 weeks" style="margin-top: 12px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 4px">
+              <sc-for list="{{heat}}" as="c" hint-placeholder-count="84"><span style="border-radius: 3px; background: {{c.bg}}"></span></sc-for>
+            </div>
+            <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <span style="font-size: 13px; color: var(--muted)">12 flashcards due today</span>
+              <button type="button" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px">Start review</button>
+            </div>
+          </section>
+
+          <section aria-labelledby="sync-h" class="panel" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+            <h2 id="sync-h" style="margin: 0; font-size: 16px; font-weight: 600">Sync &amp; storage</h2>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--live)"></span><span style="flex: 1">Laptop and phone in sync</span><span style="color: var(--muted)">live</span></div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span style="flex: 1">Drive copy saved, encrypted</span><span style="color: var(--muted)">30 s ago</span></div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Free live-sync allowance</span><span style="color: var(--muted)">4% used</span></div>
+              <div style="height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden"><span style="display: block; width: 4%; height: 100%; background: var(--live)"></span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Google Drive</span><span style="color: var(--muted)">1.2 of 15 GB</span></div>
+              <div style="height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden"><span style="display: block; width: 8%; height: 100%; background: var(--grad)"></span></div>
+            </div>
+            <div style="font-size: 12px; color: var(--muted)">Cost: $0. No billing account is connected.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, c1: false, c2: false, c3: true };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const set = (t) => () => this.setState({ theme: t });
+    const s = this.state;
+    const levels = [0,1,0,2,1,0,0, 1,2,3,1,0,1,0, 0,1,1,2,2,1,0, 2,3,2,1,0,0,1, 1,1,0,2,3,2,0, 0,2,1,1,2,1,1, 1,3,2,2,1,0,0, 2,2,3,1,1,2,1, 0,1,2,3,2,1,0, 1,2,2,1,3,2,1, 2,3,3,2,1,2,2, 3,2,3,3,2,3,2];
+    const heat = levels.map((l) => ({ bg: 'var(--heat' + l + ')' }));
+    return {
+      theme,
+      isLight: theme === 'light', isDark: theme === 'dark', isAurora: theme === 'aurora', isAmoled: theme === 'amoled',
+      setLight: set('light'), setDark: set('dark'), setAurora: set('aurora'), setAmoled: set('amoled'),
+      c1: s.c1, c2: s.c2, c3: s.c3,
+      cls1: s.c1 ? 'done' : '', cls2: s.c2 ? 'done' : '', cls3: s.c3 ? 'done' : '',
+      toggle1: () => this.setState({ c1: !this.state.c1 }),
+      toggle2: () => this.setState({ c2: !this.state.c2 }),
+      toggle3: () => this.setState({ c3: !this.state.c3 }),
+      heat,
+      recent: [
+        { title: 'Weekly sync – Dec 2', where: 'Work › Meetings', snippet: 'Release status, hiring, design review', when: '2 min ago · phone', color: '#7C5CFF' },
+        { title: 'Trip to Goa', where: 'Trip planning', snippet: 'Flights, beach resort, to-do list', when: '1 h ago', color: '#EC4899' },
+        { title: 'Grocery list', where: 'Quick Notes', snippet: 'Milk, bread, coffee beans, bananas', when: '3 h ago · phone', color: '#A8A29E' },
+        { title: 'CRDTs explained', where: 'Study › Distributed systems', snippet: 'What is a CRDT? :: A data type that merges…', when: 'Yesterday', color: '#10B981' },
+        { title: 'Budget – December', where: 'Personal › Finance', snippet: 'Rent, utilities, savings goal', when: 'Yesterday', color: '#F59E0B' },
+        { title: 'Client call – Acme', where: 'Work › Meetings', snippet: 'Scope for phase 2, timeline risks', when: 'Mon', color: '#7C5CFF' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

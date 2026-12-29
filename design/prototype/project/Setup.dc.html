@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · First-time setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.10);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--live:#15803D;--warn-bg:#FEF3C7;--warn-text:#78350F;--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--live:#4ADE80;--warn-bg:rgba(251,191,36,.12);--warn-text:#FDE68A}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.18);--btn:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--on-btn:#05060A;--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--live:#4ADE80;--warn-bg:rgba(251,191,36,.12);--warn-text:#FDE68A}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 0 0 1px #1F1F27;--live:#4ADE80;--warn-bg:rgba(251,191,36,.12);--warn-text:#FDE68A}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.seg button{height:28px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:0;background:transparent;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.primary{height:44px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:0;background:var(--btn);color:var(--on-btn);font-weight:600;font-size:15px}
+.ghost{height:44px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border);background:transparent;font-weight:500}
+.ghost:hover{background:var(--surface-2)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.input{height:44px;box-sizing:border-box;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:15px}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--surface-2)}
+.bar.on{background:var(--grad)}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.step-n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1.5px solid var(--border);box-sizing:border-box}
+.step.cur{color:var(--text);font-weight:600}
+.step.cur .step-n{border:0;background:var(--grad);color:#05060A}
+.step.done .step-n{border:0;background:var(--accent-soft);color:var(--accent)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-wrap: wrap">
+
+  <aside style="flex: 1 1 420px; min-height: 420px; box-sizing: border-box; padding: 48px; background: #0A0C14; color: #ECEDF5; display: flex; flex-direction: column; gap: 32px; position: relative; overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,.35), transparent 70%)"></div>
+    <div aria-hidden="true" style="position: absolute; left: -80px; bottom: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.22), transparent 70%)"></div>
+    <div style="position: relative; display: flex; align-items: center; gap: 10px">
+      <span style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg,#7C5CFF,#22D3EE); display: flex; align-items: center; justify-content: center; color: #05060A"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+      <span style="font-weight: 600; font-size: 16px">Personal Notes</span>
+    </div>
+    <div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; max-width: 440px">Your notes, on every device. Readable only by you.</h2>
+      <p style="margin: 0; font-size: 16px; color: #A7ADC4; max-width: 440px">Everything is locked on your device before it's sent. Google stores and relays it, but can't open it.</p>
+    </div>
+    <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: auto">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(139,116,255,.3); min-width: 92px">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><rect width="18" height="12" x="3" y="4" rx="2"></rect><path d="M2 20h20"></path></svg>
+        <span style="font-size: 13px; font-weight: 600">Laptop</span>
+      </div>
+      <span style="display: flex; align-items: center; gap: 4px; color: #22D3EE; font-size: 12px; font-weight: 600"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>→</span>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px dashed rgba(167,173,196,.4); min-width: 120px">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px; color: #A7ADC4"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+        <span style="font-size: 13px; font-weight: 600">Your Google account</span>
+        <span style="font-size: 12px; color: #A7ADC4">sees only locked data</span>
+      </div>
+      <span style="display: flex; align-items: center; gap: 4px; color: #22D3EE; font-size: 12px; font-weight: 600">→<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(139,116,255,.3); min-width: 92px">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>
+        <span style="font-size: 13px; font-weight: 600">Phone</span>
+      </div>
+    </div>
+    <div style="position: relative; font-size: 13px; color: #A7ADC4">Free forever · no server · no ads · no tracking</div>
+  </aside>
+
+  <main style="flex: 1 1 520px; box-sizing: border-box; padding: 32px 48px 48px; display: flex; flex-direction: column; background: var(--bg)">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <ol aria-label="Setup steps" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+        <li class="{{st1}}"><span class="step-n">1</span>Sign in</li>
+        <li class="{{st2}}"><span class="step-n">2</span>Passphrase</li>
+        <li class="{{st3}}"><span class="step-n">3</span>Recovery key</li>
+        <li class="{{st4}}"><span class="step-n">4</span>Done</li>
+      </ol>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" aria-label="Light theme" aria-pressed="{{isLight}}" onClick="{{setLight}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+        <button type="button" aria-label="Dark theme" aria-pressed="{{isDark}}" onClick="{{setDark}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <button type="button" aria-label="Aurora theme" aria-pressed="{{isAurora}}" onClick="{{setAurora}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg></button>
+        <button type="button" aria-label="AMOLED black theme" aria-pressed="{{isAmoled}}" onClick="{{setAmoled}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" style="fill: currentColor"></circle></svg></button>
+      </div>
+    </div>
+
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 0">
+      <div style="width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 24px">
+
+        <sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 24px">
+            <div>
+              <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Welcome</h1>
+              <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">Sign in with the Google account you'll use on both your laptop and your phone. That's how your devices find each other.</p>
+            </div>
+            <button type="button" class="primary" onClick="{{go2}}" style="width: 100%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg>Continue with Google</button>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted)">
+              <li style="display: flex; gap: 10px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live); margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Only a hidden app folder in your Drive is used. Your other files stay untouched.</li>
+              <li style="display: flex; gap: 10px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live); margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>No new account or password to remember for sign-in.</li>
+              <li style="display: flex; gap: 10px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live); margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Google may show an "unverified app" screen once. This is your own app, so it's safe to continue.</li>
+            </ul>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <div>
+              <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Create your notes passphrase</h1>
+              <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">It locks your notes before they leave this device. You'll type it once on each new device.</p>
+            </div>
+            <div class="field">
+              <label for="pp">Passphrase</label>
+              <input id="pp" class="input" type="{{ppType}}" value="{{pass}}" onChange="{{onPass}}" placeholder="e.g. maple-orbit-cactus-violin" autocomplete="new-password">
+              <div style="display: flex; gap: 6px; margin-top: 4px" aria-hidden="true"><span class="{{b1}}"></span><span class="{{b2}}"></span><span class="{{b3}}"></span><span class="{{b4}}"></span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--muted)"><span>Strength: <b style="color: var(--text)">{{strength}}</b></span><button type="button" onClick="{{toggleShow}}" style="border: 0; background: transparent; padding: 0; color: var(--accent); font-weight: 600; font-size: 13px">{{showLabel}}</button></div>
+            </div>
+            <div class="field">
+              <label for="pp2">Type it again</label>
+              <input id="pp2" class="input" type="password" placeholder="Same passphrase" autocomplete="new-password">
+            </div>
+            <div role="note" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-text); font-size: 13px">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 1px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              <span>Nobody can reset this for you, not even Google. The next step gives you a recovery key as a backup.</span>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <button type="button" class="ghost" onClick="{{go1}}">Back</button>
+              <button type="button" class="primary" onClick="{{go3}}" disabled="{{weak}}" style="flex: 1">Continue</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <div>
+              <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Save your recovery key</h1>
+              <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">If you ever forget your passphrase, this key is the only other way in. Print it or keep it in a password manager.</p>
+            </div>
+            <div style="padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow)">
+              <div aria-label="Recovery key" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 18px; font-weight: 600; letter-spacing: .04em; line-height: 1.8; word-spacing: 6px">7KQ4-M2XD-9PTA-HV3C<br>R8WN-5FJE-LZ6B-Q2MS</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+                <button type="button" class="ghost" style="height: 36px; font-size: 13px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy</button>
+                <button type="button" class="ghost" style="height: 36px; font-size: 13px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>Print</button>
+                <button type="button" class="ghost" style="height: 36px; font-size: 13px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>Save as file</button>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 10px">
+              <input type="checkbox" id="saved" checked="{{saved}}" onChange="{{toggleSaved}}" style="width: 18px; height: 18px; margin: 2px 0 0; accent-color: #6B4EFF">
+              <label for="saved" style="font-size: 14px">I've saved my recovery key somewhere safe, away from this laptop.</label>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <button type="button" class="ghost" onClick="{{go2}}">Back</button>
+              <button type="button" class="primary" onClick="{{go4}}" disabled="{{notSaved}}" style="flex: 1">Continue</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 28px; height: 28px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <div>
+              <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">You're all set</h1>
+              <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">Your notes are encrypted and backed up to your Drive. To add your phone:</p>
+            </div>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+              <li>Install the Personal Notes app on your phone.</li>
+              <li>Sign in with the same Google account.</li>
+              <li>Enter this passphrase. Your notes appear in a few seconds.</li>
+            </ol>
+            <a href="Home.dc.html" class="primary" style="width: 100%; box-sizing: border-box">Open my notes</a>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, step: 1, pass: '', show: false, saved: false };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const set = (t) => () => this.setState({ theme: t });
+    const s = this.state;
+    const len = s.pass.length;
+    const level = len === 0 ? 0 : len < 8 ? 1 : len < 12 ? 2 : len < 16 ? 3 : 4;
+    const names = ['Type at least 12 characters', 'Weak', 'Fair', 'Good', 'Strong'];
+    const go = (n) => () => this.setState({ step: n });
+    const stepCls = (n) => 'step' + (s.step === n ? ' cur' : s.step > n ? ' done' : '');
+    return {
+      theme,
+      isLight: theme === 'light', isDark: theme === 'dark', isAurora: theme === 'aurora', isAmoled: theme === 'amoled',
+      setLight: set('light'), setDark: set('dark'), setAurora: set('aurora'), setAmoled: set('amoled'),
+      is1: s.step === 1, is2: s.step === 2, is3: s.step === 3, is4: s.step === 4,
+      st1: stepCls(1), st2: stepCls(2), st3: stepCls(3), st4: stepCls(4),
+      go1: go(1), go2: go(2), go3: go(3), go4: go(4),
+      pass: s.pass, onPass: (e) => this.setState({ pass: e.target.value }),
+      ppType: s.show ? 'text' : 'password', showLabel: s.show ? 'Hide' : 'Show',
+      toggleShow: () => this.setState({ show: !this.state.show }),
+      b1: level >= 1 ? 'bar on' : 'bar', b2: level >= 2 ? 'bar on' : 'bar', b3: level >= 3 ? 'bar on' : 'bar', b4: level >= 4 ? 'bar on' : 'bar',
+      strength: names[level], weak: level < 3,
+      saved: s.saved, notSaved: !s.saved, toggleSaved: () => this.setState({ saved: !this.state.saved })
+    };
+  }
+}
+</script>
+</body>
+</html>

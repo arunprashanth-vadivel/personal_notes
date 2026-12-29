@@ -1,0 +1,114 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        "publicKey": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128"
+        },
+        "devices": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$deviceId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['online', 'lastSeen'])",
+            "online": { ".validate": "newData.isBoolean()" },
+            "lastSeen": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "live": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$docId": {
+          ".indexOn": ["t"],
+          "$msgId": {
+            ".validate": "newData.hasChildren(['d', 'c', 't'])",
+            "d": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64" },
+            "c": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 350000" },
+            "t": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && data.child('members').child(auth.uid).exists()",
+
+        "members": {
+          "$memberUid": {
+            ".write": "auth != null && (data.parent().child(auth.uid).val() === 'owner' || (!data.parent().exists() && $memberUid === auth.uid && newData.val() === 'owner') || ($memberUid === auth.uid && !data.exists() && auth.token.email_verified === true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).child($roomId).child('role').val() === newData.val()) || ($memberUid === auth.uid && !newData.exists() && data.val() !== 'owner'))",
+            ".validate": "newData.val() === 'owner' || newData.val() === 'editor' || newData.val() === 'viewer'"
+          }
+        },
+
+        "keys": {
+          "$keyUid": {
+            "$ver": {
+              ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || ($keyUid === auth.uid && !data.exists() && auth.token.email_verified === true && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).child($roomId).child('wrappedKey').val() === newData.val() && root.child('invites').child(auth.token.email.toLowerCase().replace('.', ',')).child($roomId).child('keyVersion').val() === $ver))",
+              ".validate": "newData.isString() && newData.val().length <= 1024"
+            }
+          }
+        },
+
+        "snapshot": {
+          "$docId": {
+            ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'editor')",
+            ".validate": "newData.hasChildren(['c', 'by', 't']) && newData.child('by').val() === auth.uid && newData.child('c').isString()"
+          }
+        },
+
+        "updates": {
+          "$docId": {
+            "$msgId": {
+              ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'editor') && (!data.exists() || !newData.exists())",
+              ".validate": "newData.hasChildren(['u', 'c', 't']) && newData.child('u').val() === auth.uid && newData.child('c').isString() && newData.child('c').val().length <= 350000 && newData.child('t').isNumber()"
+            }
+          }
+        },
+
+        "attachments": {
+          "$attId": {
+            "$chunk": {
+              ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'editor') && (!data.exists() || !newData.exists())",
+              ".validate": "$chunk.matches(/^[0-9]$/) && newData.isString() && newData.val().length <= 700000"
+            }
+          }
+        },
+
+        "comments": {
+          "$threadId": {
+            ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'editor')",
+            ".validate": "newData.isString() && newData.val().length <= 200000"
+          }
+        },
+
+        "presence": {
+          "$presUid": {
+            ".write": "auth != null && auth.uid === $presUid && root.child('rooms').child($roomId).child('members').child(auth.uid).exists()",
+            ".validate": "newData.isString() && newData.val().length <= 4096"
+          }
+        }
+      }
+    },
+
+    "invites": {
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase().replace('.', ',') === $emailKey",
+        "$roomId": {
+          ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child(auth.uid).val() === 'owner' || (!newData.exists() && auth.token.email_verified === true && auth.token.email.toLowerCase().replace('.', ',') === $emailKey))",
+          ".validate": "newData.hasChildren(['role', 'from', 'fromKey', 'wrappedKey', 'keyVersion']) && (newData.child('role').val() === 'editor' || newData.child('role').val() === 'viewer') && newData.child('from').val() === auth.uid && newData.child('keyVersion').isString()"
+        }
+      }
+    }
+  }
+}

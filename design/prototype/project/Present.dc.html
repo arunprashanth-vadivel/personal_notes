@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Presentation mode</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.ctl{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#ECEDF5;cursor:pointer}
+.ctl:hover{background:rgba(255,255,255,.12)}
+.pip{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer}
+.pip[aria-current="true"]{width:24px;border-radius:4px;background:linear-gradient(90deg,#7C5CFF,#22D3EE)}
+</style>
+</helmet>
+<div class="app" data-theme="aurora" style="min-height: 900px; position: relative; overflow: hidden; background: #05060A; color: #ECEDF5; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="position: absolute; left: -200px; top: -240px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,92,255,.30), transparent)"></div>
+  <div aria-hidden="true" style="position: absolute; right: -200px; bottom: -260px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(34,211,238,.18), transparent)"></div>
+
+  <header style="position: relative; display: flex; align-items: center; gap: 12px; padding: 18px 24px">
+    <span style="font-size: 13px; color: #A7ADC4">Weekly sync – Dec 2 · presenting</span>
+    <span style="margin-left: auto; font-size: 13px; color: #A7ADC4">{{num}} / {{total}}</span>
+    <a href="Main.dc.html" class="ctl" aria-label="Exit presentation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a>
+  </header>
+
+  <main style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 96px">
+    <div style="width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; box-sizing: border-box; padding: 64px 72px; border-radius: 24px; background: rgba(17,21,38,.86); border: 1px solid rgba(139,116,255,.28); box-shadow: 0 30px 80px rgba(0,0,0,.5); display: flex; flex-direction: column; justify-content: center; gap: 24px">
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <span style="align-self: flex-start; height: 28px; display: flex; align-items: center; padding: 0 12px; border-radius: 999px; background: rgba(124,92,255,.22); color: #C4B8FF; font-size: 13px; font-weight: 600">Work › Meetings</span>
+        <h1 style="margin: 0; font-size: 64px; line-height: 72px; font-weight: 700; letter-spacing: -0.02em">Weekly sync</h1>
+        <p style="margin: 0; font-size: 24px; color: #A7ADC4">Tuesday 2 December 2026</p>
+      </sc-if>
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 600">Agenda</h2>
+        <ul style="margin: 0; padding-left: 32px; font-size: 28px; line-height: 1.7">
+          <li>Release status — v2.3 is <span style="background: rgba(34,211,238,.24); color: #E6FDFF; border-radius: 6px; padding: 0 6px">on track</span></li>
+          <li>Hiring — two interviews this week</li>
+          <li>Design review for the new onboarding</li>
+        </ul>
+      </sc-if>
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 600">Sprint plan</h2>
+        <svg role="img" aria-label="Photo of a whiteboard with the sprint plan" viewBox="0 0 312 196" style="width: 100%; max-height: 340px; border-radius: 14px; background: #F4F4F1">
+          <rect x="10" y="10" width="292" height="176" rx="6" fill="#FFFFFF" stroke="#D6D3D1"></rect>
+          <rect x="28" y="58" width="56" height="44" rx="3" fill="#FDE68A"></rect><rect x="94" y="62" width="56" height="44" rx="3" fill="#A7F3D0"></rect><rect x="160" y="56" width="56" height="44" rx="3" fill="#FBCFE8"></rect><rect x="226" y="60" width="56" height="44" rx="3" fill="#BFDBFE"></rect>
+          <path d="M36 72h36M36 82h28M102 76h38M102 86h24M168 70h36M168 80h30M234 74h38M234 84h22" stroke="#57534E" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M56 120c40 18 120 22 190 2" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+        </svg>
+      </sc-if>
+      <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 600">Next steps</h2>
+        <div style="display: flex; flex-direction: column; gap: 18px; font-size: 28px">
+          <span style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid #A996FF; box-sizing: border-box"></span>Send slides to the team<span style="font-size: 18px; color: #C4B8FF; background: rgba(124,92,255,.22); padding: 2px 10px; border-radius: 999px">Thu 4 Dec</span></span>
+          <span style="display: flex; align-items: center; gap: 16px; color: #A7ADC4"><span style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg,#7C5CFF,#22D3EE); color: #05060A; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">✓</span><s>Book room for Thursday</s></span>
+          <span style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid #A996FF; box-sizing: border-box"></span>Share release notes</span>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+
+  <footer style="position: relative; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 18px 24px 28px">
+    <button type="button" class="ctl" aria-label="Previous slide" onClick="{{prev}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <div style="display: flex; align-items: center; gap: 8px"><sc-for list="{{pips}}" as="p" hint-placeholder-count="4"><button type="button" class="pip" aria-label="{{p.label}}" aria-current="{{p.on}}" onClick="{{p.go}}"></button></sc-for></div>
+    <button type="button" class="ctl" aria-label="Next slide" onClick="{{next}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    <span style="position: absolute; right: 24px; font-size: 12px; color: #A7ADC4">Each heading becomes a slide · <kbd style="background: transparent; color: inherit; border-color: rgba(255,255,255,.2)">←</kbd> <kbd style="background: transparent; color: inherit; border-color: rgba(255,255,255,.2)">→</kbd></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { i: 0 };
+  renderVals() {
+    const N = 4, i = this.state.i;
+    const go = (k) => () => this.setState({ i: Math.max(0, Math.min(N - 1, k)) });
+    const pips = [0, 1, 2, 3].map((k) => ({ label: 'Slide ' + (k + 1), on: k === i ? 'true' : 'false', go: go(k) }));
+    return { s1: i === 0, s2: i === 1, s3: i === 2, s4: i === 3, num: i + 1, total: N, pips, prev: go(i - 1), next: go(i + 1) };
+  }
+}
+</script>
+</body>
+</html>

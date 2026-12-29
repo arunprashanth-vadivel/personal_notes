@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Task board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.col{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border)}
+.tcard{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="tasks" hint-size="248px,844px"></dc-import></div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <div class="muted" style="font-size: 13px">Explore</div>
+        <h1 style="margin: 4px 0 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em">Tasks</h1>
+        <p class="muted" style="margin: 4px 0 0">Every checkbox from every page, in one place. Ticking one here ticks it on its page too.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" aria-pressed="true">Board</button>
+          <button type="button" aria-pressed="false">List</button>
+        </div>
+        <button type="button" class="btn"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New task</button>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Filter by tag" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <span class="muted" style="font-size: 13px; margin-right: 4px">Tags</span>
+      <sc-for list="{{tags}}" as="t" hint-placeholder-count="6">
+        <button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" class="{{t.cls}}" style="height: 30px; padding: 0 12px; cursor: pointer">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
+        <section class="col" aria-label="{{col.name}}">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 2px 4px 4px">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: {{col.dot}}"></span>
+            <h2 style="margin: 0; font-size: 14px; font-weight: 600">{{col.name}}</h2>
+            <span class="chip" style="height: 20px; padding: 0 7px">{{col.count}}</span>
+          </div>
+          <sc-for list="{{col.items}}" as="it" hint-placeholder-count="3">
+            <article class="tcard">
+              <div style="display: flex; align-items: flex-start; gap: 10px">
+                <input type="checkbox" class="check" id="{{it.id}}" checked="{{it.done}}" onChange="{{it.toggle}}" style="margin-top: 2px">
+                <label for="{{it.id}}" class="{{it.cls}}" style="flex: 1; font-weight: 500">{{it.title}}</label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+                <sc-if value="{{it.hasDue}}" hint-placeholder-val="{{ true }}"><span class="{{it.dueCls}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg>{{it.due}}</span></sc-if>
+                <span class="chip">#{{it.tag}}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px">
+                <a href="Main.dc.html" class="muted" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">↳ {{it.page}}</a>
+                <sc-if value="{{it.canMove}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{it.move}}" class="btn-2 btn-sm" style="height: 28px; font-size: 12px">{{it.moveLabel}} →</button></sc-if>
+              </div>
+            </article>
+          </sc-for>
+        </section>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = {
+    theme: null, tag: 'all',
+    items: [
+      { id: 'k1', title: 'Send slides to the team', page: 'Work › Weekly sync – Dec 2', tag: 'release', due: 'Thu 4 Dec', soon: true, col: 0, done: false },
+      { id: 'k2', title: 'Book hotel in Goa', page: 'Trip planning › Trip to Goa', tag: 'trip', due: 'Fri 5 Dec', soon: true, col: 0, done: false },
+      { id: 'k3', title: 'Pay electricity bill', page: 'Personal › Budget – December', tag: 'home', due: 'Sat 6 Dec', col: 0, done: false },
+      { id: 'k4', title: 'Review CRDT flashcards', page: 'Study › CRDTs explained', tag: 'study', due: '', col: 0, done: false },
+      { id: 'k5', title: 'Share release notes', page: 'Work › Weekly sync – Dec 2', tag: 'release', due: 'Mon 8 Dec', col: 1, done: false },
+      { id: 'k6', title: 'Draft onboarding copy', page: 'Work › Sprint ideas › UI ideas', tag: 'design', due: '', col: 1, done: false },
+      { id: 'k7', title: 'Rent a scooter', page: 'Trip planning › Trip to Goa', tag: 'trip', due: 'Sat 13 Dec', col: 1, done: false },
+      { id: 'k8', title: 'Book room for Thursday', page: 'Work › Weekly sync – Dec 2', tag: 'release', due: '', col: 2, done: true },
+      { id: 'k9', title: 'Pack bags', page: 'Trip planning › Trip to Goa', tag: 'trip', due: '', col: 2, done: true }
+    ]
+  };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const st = this.state;
+    const upd = (id, patch) => this.setState({ items: this.state.items.map((x) => x.id === id ? Object.assign({}, x, patch) : x) });
+    const tagNames = ['all', 'release', 'trip', 'design', 'study', 'home'];
+    const tags = tagNames.map((t) => ({ label: t === 'all' ? 'All' : '#' + t, on: st.tag === t, cls: st.tag === t ? 'chip chip-accent' : 'chip', pick: () => this.setState({ tag: t }) }));
+    const names = ['To do', 'Doing', 'Done'];
+    const dots = ['var(--muted)', 'var(--accent)', 'var(--live)'];
+    const cols = names.map((name, ci) => {
+      const items = st.items.filter((x) => x.col === ci && (st.tag === 'all' || x.tag === st.tag)).map((x) => ({
+        id: x.id, title: x.title, page: x.page, tag: x.tag, due: x.due, hasDue: !!x.due,
+        dueCls: x.soon && ci < 2 ? 'chip chip-accent' : 'chip',
+        done: x.done, cls: x.done ? 'done' : '',
+        toggle: () => upd(x.id, { done: !x.done, col: !x.done ? 2 : 0 }),
+        canMove: ci < 2, moveLabel: ci === 0 ? 'Start' : 'Done',
+        move: () => upd(x.id, { col: ci + 1, done: ci + 1 === 2 })
+      }));
+      return { name, dot: dots[ci], count: items.length, items };
+    });
+    return { theme, setTheme: (t) => this.setState({ theme: t }), tags, cols };
+  }
+}
+</script>
+</body>
+</html>

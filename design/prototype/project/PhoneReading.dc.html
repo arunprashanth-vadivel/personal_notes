@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Page, reading view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.10);--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--live:#15803D;--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--hl:#FEF08A;--hl-text:#1C1917;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--live:#4ADE80;--hl:rgba(250,204,21,.30);--hl-text:#FDF6D8}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.18);--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--live:#4ADE80;--hl:rgba(34,211,238,.24);--hl-text:#E6FDFF}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--shadow:0 0 0 1px #1F1F27;--live:#4ADE80;--hl:rgba(250,204,21,.30);--hl-text:#FDF6D8}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--text)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.seg a{height:30px;flex:1;display:flex;align-items:center;justify-content:center;border-radius:7px;color:var(--muted);font-size:13px;font-weight:500}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.fmt{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:0;background:transparent;color:var(--text);font-size:16px}
+.check{width:20px;height:20px;margin:0;accent-color:#6B4EFF;flex:none}
+.done{text-decoration:line-through;color:var(--muted)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <header style="flex: none; padding: 12px 8px 8px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); border-bottom: 1px solid var(--border)">
+    <div style="display: flex; align-items: center; gap: 4px">
+      <a href="PhoneHome.dc.html" class="icon-btn" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+      <span style="flex: 1; min-width: 0; font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Weekly sync – Dec 2</span>
+      <button type="button" class="icon-btn" aria-label="Share"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></button>
+      <button type="button" class="icon-btn" aria-label="More"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+    </div>
+    <nav class="seg" aria-label="Page view" style="margin: 0 8px">
+      <a href="PhoneReading.dc.html" class="on" aria-current="page">Reading</a>
+      <a href="PhoneInk.dc.html">Canvas</a>
+      <a href="PhoneReading.dc.html">Mind map</a>
+    </nav>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">Weekly sync – Dec 2</h1>
+      <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted)">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--live)"></span>
+        Edited on laptop · just now
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 6px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #F97316; color: #1C1917; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span>here</span>
+      </div>
+    </div>
+
+    <section>
+      <h2 style="margin: 0 0 6px; font-size: 20px; line-height: 28px; font-weight: 600">Agenda</h2>
+      <ul style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6">
+        <li>Release status — v2.3 is <mark style="background: var(--hl); color: var(--hl-text); border-radius: 3px; padding: 0 2px">on track</mark></li>
+        <li>Hiring — two interviews this week</li>
+        <li>Design review for the new onboarding</li>
+      </ul>
+    </section>
+
+    <figure style="margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface)">
+      <svg role="img" aria-label="Photo of a whiteboard with the sprint plan" viewBox="0 0 312 196" width="350" height="220" style="display: block; width: 100%; height: auto; background: #F4F4F1">
+        <rect x="10" y="10" width="292" height="176" rx="6" fill="#FFFFFF" stroke="#D6D3D1"></rect>
+        <path d="M28 40c30-4 60 3 92-1" stroke="#1E3A8A" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+        <rect x="28" y="58" width="56" height="44" rx="3" fill="#FDE68A"></rect>
+        <rect x="94" y="62" width="56" height="44" rx="3" fill="#A7F3D0"></rect>
+        <rect x="160" y="56" width="56" height="44" rx="3" fill="#FBCFE8"></rect>
+        <rect x="226" y="60" width="56" height="44" rx="3" fill="#BFDBFE"></rect>
+        <path d="M36 72h36M36 82h28M102 76h38M102 86h24M168 70h36M168 80h30M234 74h38M234 84h22" stroke="#57534E" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M56 120c40 18 120 22 190 2" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+        <path d="m240 114 8 8-11 3" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M40 152c24-3 50 2 76-1M140 156c20-2 42 1 64-1" stroke="#1E3A8A" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      </svg>
+      <figcaption style="padding: 8px 12px; font-size: 13px; color: var(--muted)">Whiteboard · sprint plan</figcaption>
+    </figure>
+
+    <section style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+        <input type="checkbox" class="check" id="m1" checked="{{c1}}" onChange="{{toggle1}}">
+        <label for="m1" class="{{cls1}}" style="flex: 1; font-size: 16px">Send slides to the team</label>
+        <span style="padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600">Thu 4 Dec</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+        <input type="checkbox" class="check" id="m2" checked="{{c2}}" onChange="{{toggle2}}">
+        <label for="m2" class="{{cls2}}" style="flex: 1; font-size: 16px">Book room for Thursday</label>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+        <input type="checkbox" class="check" id="m3" checked="{{c3}}" onChange="{{toggle3}}">
+        <label for="m3" class="{{cls3}}" style="flex: 1; font-size: 16px">Share release notes</label>
+        <span style="padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 500">#release</span>
+      </div>
+    </section>
+
+    <div style="padding: 14px 16px; border-radius: 4px 4px 14px 4px; background: #FDE68A; color: #422006; font-size: 15px">Ask Meera about the API freeze date before Friday</div>
+    <p style="margin: 0; font-size: 13px; color: var(--muted); text-align: center">This page has a drawing. Switch to Canvas to see the exact layout.</p>
+  </main>
+
+  <div role="toolbar" aria-label="Format" style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 14px; border-top: 1px solid var(--border); background: var(--surface)">
+    <button type="button" class="fmt" aria-label="Bold" style="font-weight: 700">B</button>
+    <button type="button" class="fmt" aria-label="Italic" style="font-style: italic; font-family: Georgia, serif">I</button>
+    <button type="button" class="fmt" aria-label="Bulleted list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></button>
+    <button type="button" class="fmt" aria-label="Checklist"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></button>
+    <button type="button" class="fmt" aria-label="Insert photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+    <button type="button" class="fmt" aria-label="Record voice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg></button>
+    <a href="PhoneInk.dc.html" class="fmt" aria-label="Draw"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { c1: false, c2: true, c3: false };
+  renderVals() {
+    const s = this.state;
+    return {
+      theme: this.props.theme || 'light',
+      c1: s.c1, c2: s.c2, c3: s.c3,
+      cls1: s.c1 ? 'done' : '', cls2: s.c2 ? 'done' : '', cls3: s.c3 ? 'done' : '',
+      toggle1: () => this.setState({ c1: !this.state.c1 }),
+      toggle2: () => this.setState({ c2: !this.state.c2 }),
+      toggle3: () => this.setState({ c3: !this.state.c3 })
+    };
+  }
+}
+</script>
+</body>
+</html>
