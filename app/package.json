@@ -1,0 +1,51 @@
+{
+  "name": "personal-notes",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host --mode lan",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cap:sync": "vite build && cap sync android",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.0.0",
+    "@capacitor/core": "9.0.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tauri-apps/api": "2.13.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-collaboration": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/y-tiptap": "^3.3.1",
+    "fflate": "0.8.3",
+    "hash-wasm": "4.13.0",
+    "lucide-react": "1.86.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "yjs": "13.6.33",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.0.0",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@tauri-apps/cli": "2.13.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

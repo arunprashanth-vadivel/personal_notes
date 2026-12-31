@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Page, canvas and ink</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.12);--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--dot:#D6D3D1;--hl:#FEF08A;--hl-text:#1C1917;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.16);--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--dot:#2A3040;--hl:rgba(250,204,21,.30);--hl-text:#FDF6D8}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.2);--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--dot:#262C45;--hl:rgba(34,211,238,.24);--hl-text:#E6FDFF}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.16);--shadow:0 0 0 1px #1F1F27;--dot:#1C1C24;--hl:rgba(250,204,21,.30);--hl-text:#FDF6D8}
+.dots{background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:20px 20px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--text)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.seg a{height:30px;flex:1;display:flex;align-items:center;justify-content:center;border-radius:7px;color:var(--muted);font-size:13px;font-weight:500}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.tool{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--muted)}
+.tool[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.swatch{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;border-radius:50%}
+.swatch span{width:26px;height:26px;border-radius:50%;box-sizing:border-box}
+.swatch[aria-pressed="true"] span{outline:2px solid var(--text);outline-offset:3px}
+.box{position:absolute;box-sizing:border-box;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+  <header style="flex: none; padding: 12px 8px 8px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); border-bottom: 1px solid var(--border)">
+    <div style="display: flex; align-items: center; gap: 4px">
+      <a href="PhoneHome.dc.html" class="icon-btn" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+      <span style="flex: 1; min-width: 0; font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Weekly sync – Dec 2</span>
+      <button type="button" class="icon-btn" aria-label="Undo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg></button>
+      <button type="button" class="icon-btn" aria-label="Redo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path></svg></button>
+    </div>
+    <nav class="seg" aria-label="Page view" style="margin: 0 8px">
+      <a href="PhoneReading.dc.html">Reading</a>
+      <a href="PhoneInk.dc.html" class="on" aria-current="page">Canvas</a>
+      <a href="PhoneInk.dc.html">Mind map</a>
+    </nav>
+  </header>
+
+  <main class="dots" style="flex: 1; position: relative; overflow: hidden">
+    <div class="box" style="left: 14px; top: 18px; width: 204px; padding: 10px 12px">
+      <div style="font-size: 15px; font-weight: 600">Agenda</div>
+      <ul style="margin: 4px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.55">
+        <li>Release status — v2.3 is <mark style="background: var(--hl); color: var(--hl-text); padding: 0 2px; border-radius: 2px">on track</mark></li>
+        <li>Hiring — two interviews</li>
+        <li>Design review: onboarding</li>
+      </ul>
+    </div>
+    <figure class="box" style="left: 230px; top: 24px; width: 146px; margin: 0; overflow: hidden">
+      <svg role="img" aria-label="Whiteboard photo" viewBox="0 0 312 196" width="146" height="92" style="display: block; background: #F4F4F1">
+        <rect x="10" y="10" width="292" height="176" rx="6" fill="#FFFFFF" stroke="#D6D3D1"></rect>
+        <rect x="28" y="58" width="56" height="44" rx="3" fill="#FDE68A"></rect>
+        <rect x="94" y="62" width="56" height="44" rx="3" fill="#A7F3D0"></rect>
+        <rect x="160" y="56" width="56" height="44" rx="3" fill="#FBCFE8"></rect>
+        <rect x="226" y="60" width="56" height="44" rx="3" fill="#BFDBFE"></rect>
+        <path d="M56 120c40 18 120 22 190 2" stroke="#DC2626" stroke-width="4" fill="none" stroke-linecap="round"></path>
+      </svg>
+      <figcaption style="padding: 4px 8px; font-size: 11px; color: var(--muted)">Whiteboard</figcaption>
+    </figure>
+    <div class="box" style="left: 14px; top: 176px; width: 210px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+      <span style="display: flex; align-items: center; gap: 6px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted)"><rect width="18" height="18" x="3" y="3" rx="4"></rect></svg>Send slides to the team</span>
+      <span style="display: flex; align-items: center; gap: 6px; color: var(--muted)"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--accent)"><rect width="18" height="18" x="3" y="3" rx="4"></rect><path d="m8 12 3 3 5-6"></path></svg><s>Book room for Thursday</s></span>
+      <span style="display: flex; align-items: center; gap: 6px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted)"><rect width="18" height="18" x="3" y="3" rx="4"></rect></svg>Share release notes</span>
+    </div>
+    <div style="position: absolute; left: 244px; top: 172px; width: 128px; box-sizing: border-box; padding: 10px; border-radius: 3px 3px 12px 3px; background: #FDE68A; color: #422006; font-size: 12px; line-height: 1.45; transform: rotate(-2deg); box-shadow: 0 8px 18px rgba(0,0,0,.25)">Ask Meera about the API freeze date</div>
+
+    <svg aria-hidden="true" width="390" height="600" viewBox="0 0 390 600" style="position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none">
+      <path d="M150 168 C 230 160, 238 194, 226 208" fill="none" stroke="#FBBF24" stroke-width="14" stroke-linecap="round" opacity=".35"></path>
+      <path d="M22 196 C 8 178, 40 170, 110 171 S 186 178, 178 194 C 172 206, 120 210, 70 208 S 18 206, 22 196 Z" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M182 186 C 205 176, 222 172, 240 178" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round"></path>
+      <path d="m231 170 10 8-11 5" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M262 312 l9 20 22 2 -17 14 6 21 -20 -12 -19 12 6 -21 -17 -14 22 -2 z" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linejoin="round"></path>
+      <path d="M40 330 C 52 300, 70 300, 72 322 S 88 352, 104 326 S 128 296, 136 330 C 140 348, 150 352, 162 336 S 186 318, 196 338" fill="none" stroke="{{inkColor}}" stroke-width="{{inkWidth}}" stroke-linecap="round" stroke-linejoin="round" opacity="{{inkOpacity}}"></path>
+    </svg>
+    <span aria-hidden="true" style="position: absolute; left: 191px; top: 333px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid {{inkColor}}"></span>
+
+    <div style="position: absolute; left: 50%; top: 404px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 12px; color: var(--muted); white-space: nowrap">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+      Stylus detected · fingers pan and zoom
+    </div>
+    <div style="position: absolute; right: 12px; bottom: 12px; height: 28px; padding: 0 10px; display: flex; align-items: center; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600">80%</div>
+  </main>
+
+  <div role="toolbar" aria-label="Ink tools" style="flex: none; padding: 8px 10px 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between">
+      <button type="button" class="tool" aria-label="Pen" aria-pressed="{{isPen}}" onClick="{{pickPen}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+      <button type="button" class="tool" aria-label="Highlighter" aria-pressed="{{isHl}}" onClick="{{pickHl}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg></button>
+      <button type="button" class="tool" aria-label="Eraser" aria-pressed="{{isEraser}}" onClick="{{pickEraser}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></svg></button>
+      <button type="button" class="tool" aria-label="Lasso select" aria-pressed="{{isLasso}}" onClick="{{pickLasso}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"></path><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"></path><circle cx="5" cy="16" r="2"></circle></svg></button>
+      <button type="button" class="tool" aria-label="Text box" aria-pressed="{{isText}}" onClick="{{pickText}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg></button>
+      <button type="button" class="tool" aria-label="Insert shape" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="1"></rect><circle cx="17" cy="17" r="4"></circle><path d="m14 4 3 5h-6z" transform="translate(3 0)"></path></svg></button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div role="group" aria-label="Ink color" style="display: flex">
+        <button type="button" class="swatch" aria-label="White" aria-pressed="{{col0}}" onClick="{{pick0}}"><span style="background: #E7E9EE; border: 1px solid var(--border)"></span></button>
+        <button type="button" class="swatch" aria-label="Violet" aria-pressed="{{col1}}" onClick="{{pick1}}"><span style="background: #A08CFF"></span></button>
+        <button type="button" class="swatch" aria-label="Cyan" aria-pressed="{{col2}}" onClick="{{pick2}}"><span style="background: #22D3EE"></span></button>
+        <button type="button" class="swatch" aria-label="Rose" aria-pressed="{{col3}}" onClick="{{pick3}}"><span style="background: #FB7185"></span></button>
+        <button type="button" class="swatch" aria-label="Amber" aria-pressed="{{col4}}" onClick="{{pick4}}"><span style="background: #FBBF24"></span></button>
+      </div>
+      <div role="group" aria-label="Stroke width" style="display: flex">
+        <button type="button" class="swatch" aria-label="Thin" aria-pressed="{{w1}}" onClick="{{pickW1}}"><span style="width: 6px; height: 6px; background: var(--text)"></span></button>
+        <button type="button" class="swatch" aria-label="Medium" aria-pressed="{{w2}}" onClick="{{pickW2}}"><span style="width: 10px; height: 10px; background: var(--text)"></span></button>
+        <button type="button" class="swatch" aria-label="Thick" aria-pressed="{{w3}}" onClick="{{pickW3}}"><span style="width: 15px; height: 15px; background: var(--text)"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"dark","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { tool: 'pen', color: 1, width: 2 };
+  renderVals() {
+    const s = this.state;
+    const COLORS = ['#E7E9EE', '#A08CFF', '#22D3EE', '#FB7185', '#FBBF24'];
+    const WIDTHS = [0, 2, 3.2, 5];
+    const tool = (t) => () => this.setState({ tool: t });
+    const col = (i) => () => this.setState({ color: i });
+    const wid = (i) => () => this.setState({ width: i });
+    const hl = s.tool === 'hl';
+    return {
+      theme: this.props.theme || 'dark',
+      isPen: s.tool === 'pen', isHl: hl, isEraser: s.tool === 'eraser', isLasso: s.tool === 'lasso', isText: s.tool === 'text',
+      pickPen: tool('pen'), pickHl: tool('hl'), pickEraser: tool('eraser'), pickLasso: tool('lasso'), pickText: tool('text'),
+      col0: s.color === 0, col1: s.color === 1, col2: s.color === 2, col3: s.color === 3, col4: s.color === 4,
+      pick0: col(0), pick1: col(1), pick2: col(2), pick3: col(3), pick4: col(4),
+      w1: s.width === 1, w2: s.width === 2, w3: s.width === 3,
+      pickW1: wid(1), pickW2: wid(2), pickW3: wid(3),
+      inkColor: COLORS[s.color],
+      inkWidth: hl ? WIDTHS[s.width] * 4 : WIDTHS[s.width],
+      inkOpacity: hl ? 0.4 : 1
+    };
+  }
+}
+</script>
+</body>
+</html>

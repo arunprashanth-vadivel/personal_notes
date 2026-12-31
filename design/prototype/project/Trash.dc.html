@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Trash</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.trow{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--border)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="trash" hint-size="248px,844px"></dc-import></div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+    <div style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Trash</h1>
+          <p class="muted" style="margin: 4px 0 0">Deleted pages stay here for 30 days on every device, then they're gone for good.</p>
+        </div>
+        <button type="button" class="btn-2" onClick="{{emptyAll}}" style="color: var(--danger)"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>Empty trash</button>
+      </div>
+
+      <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+        <div class="panel" style="overflow: hidden">
+          <div style="display: flex; gap: 14px; padding: 10px 18px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted)"><span style="flex: 1">Page</span><span style="width: 150px">Deleted</span><span style="width: 190px"></span></div>
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+            <div class="trow">
+              <span style="width: 10px; height: 10px; border-radius: 3px; background: {{it.color}}; flex: none"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500">{{it.title}}</span><span class="muted" style="font-size: 13px">From {{it.where}}</span></span>
+              <span style="width: 150px; font-size: 13px; display: flex; flex-direction: column"><span>{{it.when}}</span><span style="color: {{it.leftColor}}">{{it.left}}</span></span>
+              <span style="width: 190px; display: flex; gap: 8px; justify-content: flex-end">
+                <button type="button" class="btn-2 btn-sm" onClick="{{it.restore}}">Restore</button>
+                <button type="button" class="icon-btn" aria-label="Delete forever" onClick="{{it.remove}}" style="color: var(--danger)"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}">
+        <div class="panel" style="padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 600">Trash is empty</h2>
+          <p class="muted" style="margin: 0">Nothing waiting to be deleted.</p>
+          <button type="button" class="btn-2 btn-sm" onClick="{{reset}}">Bring the examples back</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="align-self: center; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 13px">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live)"><path d="M20 6 9 17l-5-5"></path></svg>{{toastText}}
+        </div>
+      </sc-if>
+      <p class="muted" style="margin: 0; font-size: 13px">Need something older? Every page also keeps its own <a href="History.dc.html" style="color: var(--accent); font-weight: 600">version history</a>.</p>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  base() {
+    return [
+      { id: 1, title: 'Old sprint board', where: 'Work › Projects', when: 'Today, 10:12', days: 30, color: '#7C5CFF' },
+      { id: 2, title: 'Untitled page', where: 'Quick Notes', when: 'Yesterday', days: 29, color: '#A8A29E' },
+      { id: 3, title: 'Gym plan v1', where: 'Personal › Health', when: '24 Nov', days: 21, color: '#F59E0B' },
+      { id: 4, title: 'Hotel options (draft)', where: 'Trip planning', when: '15 Nov', days: 12, color: '#EC4899' },
+      { id: 5, title: 'Lecture 3 scratch', where: 'Study › Distributed systems', when: '9 Nov', days: 3, color: '#10B981' }
+    ];
+  }
+  state = { theme: null, items: null, toast: '' };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const items = this.state.items || this.base();
+    const drop = (id, msg) => this.setState({ items: items.filter((x) => x.id !== id), toast: msg });
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }),
+      items: items.map((x) => ({
+        title: x.title, where: x.where, when: x.when, color: x.color,
+        left: x.days <= 3 ? x.days + ' days left' : x.days + ' days left', leftColor: x.days <= 3 ? 'var(--danger)' : 'var(--muted)',
+        restore: () => drop(x.id, '“' + x.title + '” is back in ' + x.where),
+        remove: () => drop(x.id, '“' + x.title + '” deleted forever')
+      })),
+      hasItems: items.length > 0, noItems: items.length === 0,
+      toast: !!this.state.toast, toastText: this.state.toast,
+      emptyAll: () => this.setState({ items: [], toast: 'Trash emptied on all devices' }),
+      reset: () => this.setState({ items: null, toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

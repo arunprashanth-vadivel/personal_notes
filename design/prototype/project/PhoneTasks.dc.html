@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Tasks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pico{width:20px;height:20px}
+.pbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--text)}
+.trow{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 4px;border-bottom:1px solid var(--border)}
+.pcheck{width:22px;height:22px;margin:0;accent-color:#6B4EFF;flex:none}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="flex: none; padding: 16px 8px 10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--border)">
+    <div style="display: flex; align-items: center; gap: 4px">
+      <a href="PhoneHome.dc.html" class="pbtn" aria-label="Back"><svg class="ico pico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+      <h1 style="flex: 1; margin: 0; font-size: 22px; font-weight: 600">Tasks</h1>
+      <span class="chip" style="margin-right: 8px">{{openCount}} open</span>
+    </div>
+    <div class="seg" role="group" aria-label="When" style="margin: 0 8px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="flex: 1; height: 34px">{{t.label}}</button></sc-for>
+    </div>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 4px 16px 110px">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+      <div class="trow">
+        <input type="checkbox" class="pcheck" id="{{it.id}}" checked="{{it.done}}" onChange="{{it.toggle}}">
+        <label for="{{it.id}}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span class="{{it.cls}}" style="font-size: 16px">{{it.title}}</span>
+          <span class="muted" style="font-size: 12px">{{it.page}}</span>
+        </label>
+        <sc-if value="{{it.hasDue}}" hint-placeholder-val="{{ true }}"><span class="{{it.dueCls}}">{{it.due}}</span></sc-if>
+      </div>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="muted" style="text-align: center; margin: 48px 0">Nothing due here. Enjoy the quiet.</p></sc-if>
+  </main>
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 24px; display: flex; gap: 8px; padding: 6px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow)">
+    <label for="newt" style="position: absolute; left: -9999px">New task</label>
+    <input id="newt" value="{{draft}}" onChange="{{onDraft}}" placeholder="Add a task to Quick Notes" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; outline: 0; background: transparent; font-size: 16px">
+    <button type="button" onClick="{{add}}" aria-label="Add task" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center"><svg class="ico pico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.25"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = {
+    tab: 'week', draft: '', n: 0,
+    items: [
+      { id: 'p1', title: 'Send slides to the team', page: 'Weekly sync – Dec 2', due: 'Thu', when: 'week', soon: true, done: false },
+      { id: 'p2', title: 'Book hotel in Goa', page: 'Trip to Goa', due: 'Fri', when: 'week', soon: true, done: false },
+      { id: 'p3', title: 'Pay electricity bill', page: 'Budget – December', due: 'Sat', when: 'week', done: false },
+      { id: 'p4', title: 'Book room for Thursday', page: 'Weekly sync – Dec 2', due: '', when: 'week', done: true },
+      { id: 'p5', title: 'Share release notes', page: 'Weekly sync – Dec 2', due: '8 Dec', when: 'later', done: false },
+      { id: 'p6', title: 'Rent a scooter', page: 'Trip to Goa', due: '13 Dec', when: 'later', done: false },
+      { id: 'p7', title: 'Review CRDT flashcards', page: 'CRDTs explained', due: '', when: 'none', done: false }
+    ]
+  };
+  renderVals() {
+    const st = this.state;
+    const upd = (id) => this.setState({ items: this.state.items.map((x) => x.id === id ? Object.assign({}, x, { done: !x.done }) : x) });
+    const tabs = [['week', 'This week'], ['later', 'Later'], ['none', 'No date']].map((t) => ({ label: t[1], on: st.tab === t[0], pick: () => this.setState({ tab: t[0] }) }));
+    const items = st.items.filter((x) => x.when === st.tab).map((x) => ({
+      id: x.id, title: x.title, page: x.page, due: x.due, hasDue: !!x.due, done: x.done, cls: x.done ? 'done' : '',
+      dueCls: x.soon && !x.done ? 'chip chip-accent' : 'chip', toggle: () => upd(x.id)
+    }));
+    return {
+      theme: this.props.theme || 'light', tabs, items, empty: items.length === 0,
+      openCount: st.items.filter((x) => !x.done).length,
+      draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      add: () => {
+        const t = this.state.draft.trim(); if (!t) return;
+        const n = this.state.n + 1;
+        this.setState({ n, draft: '', tab: 'none', items: this.state.items.concat([{ id: 'n' + n, title: t, page: 'Quick Notes', due: '', when: 'none', done: false }]) });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

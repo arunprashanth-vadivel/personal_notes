@@ -1,0 +1,41 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Local secrets and config (never commit)
+.env
+.env.local
+.env.*.local
+*.keystore
+*.jks
+google-services.json
+
+# Tauri / Rust
+app/src-tauri/target/
+app/src-tauri/gen/schemas/
+
+# Android build outputs
+app/android/.gradle/
+app/android/app/build/
+app/android/build/
+app/android/local.properties
+app/android/.idea/
+
+# Test output
+app/test-results/
+app/playwright-report/
+
+# Firebase emulator / debug logs
+firebase-debug.log
+database-debug.log
+firebase/.firebaserc.local
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

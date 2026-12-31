@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.10);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--live:#15803D;--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--scrim:rgba(250,250,249,.82);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--live:#4ADE80;--scrim:rgba(15,17,23,.82)}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.18);--btn:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--on-btn:#05060A;--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--live:#4ADE80;--scrim:rgba(10,12,20,.82)}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--btn:#6B4EFF;--on-btn:#FFFFFF;--shadow:0 0 0 1px #1F1F27;--live:#4ADE80;--scrim:rgba(0,0,0,.85)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:0;background:transparent;color:var(--text)}
+.chip{height:36px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:500}
+.nb{display:flex;flex-direction:column;justify-content:flex-end;height:104px;box-sizing:border-box;padding:12px;border-radius:16px;color:#FFFFFF}
+.recent{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 4px;border-bottom:1px solid var(--border)}
+.fab-act{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:14px;font-weight:600}
+.fab-act span:last-child{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.4s ease-in-out infinite}}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden">
+  <div style="height: 844px; overflow-y: auto; box-sizing: border-box; padding: 20px 16px 120px; display: flex; flex-direction: column; gap: 22px">
+
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-top: 12px">
+      <div>
+        <div style="font-size: 13px; color: var(--muted)">Tuesday, 2 December</div>
+        <h1 style="margin: 2px 0 0; font-size: 24px; line-height: 32px; font-weight: 600">Good morning</h1>
+      </div>
+      <div style="display: flex">
+        <a href="PhoneSearch.dc.html" class="icon-btn" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+        <a href="PhoneSettings.dc.html" class="icon-btn" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg></a>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; align-self: flex-start; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--muted)">
+      <span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: var(--live)"></span>
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      In sync with your laptop
+    </div>
+
+    <section aria-labelledby="p-nb" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="p-nb" style="margin: 0; font-size: 16px; font-weight: 600">Notebooks</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <a href="PhoneReading.dc.html" class="nb" style="background: linear-gradient(135deg,#7C5CFF,#3B82F6)"><span style="font-weight: 600; font-size: 16px">Work</span><span style="font-size: 13px; opacity: .9">13 pages</span></a>
+        <a href="PhoneReading.dc.html" class="nb" style="background: linear-gradient(135deg,#F59E0B,#E11D48)"><span style="font-weight: 600; font-size: 16px">Personal</span><span style="font-size: 13px; opacity: .9">27 pages</span></a>
+        <a href="PhoneReading.dc.html" class="nb" style="background: linear-gradient(135deg,#059669,#0891B2)"><span style="font-weight: 600; font-size: 16px">Study</span><span style="font-size: 13px; opacity: .9">42 pages</span></a>
+        <a href="PhoneReading.dc.html" class="nb" style="background: linear-gradient(135deg,#DB2777,#EA580C)"><span style="font-weight: 600; font-size: 16px">Trip planning</span><span style="font-size: 13px; opacity: .9">8 pages · shared</span></a>
+      </div>
+    </section>
+
+    <nav aria-label="Explore" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
+      <span class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>Mind maps</span>
+      <span class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98"></path><path d="m15.41 6.51-6.82 3.98"></path></svg>Graph</span>
+      <a href="PhoneTasks.dc.html" class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Tasks · 7</a>
+      <span class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>12 cards due</span>
+    </nav>
+
+    <section aria-labelledby="p-recent">
+      <h2 id="p-recent" style="margin: 0 0 4px; font-size: 16px; font-weight: 600">Recent</h2>
+      <a href="PhoneReading.dc.html" class="recent">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: #7C5CFF; flex: none"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500; font-size: 15px">Weekly sync – Dec 2</span><span style="font-size: 13px; color: var(--muted)">Edited on laptop · just now</span></span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+      <a href="PhoneReading.dc.html" class="recent">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: #EC4899; flex: none"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500; font-size: 15px">Trip to Goa</span><span style="font-size: 13px; color: var(--muted)">1 h ago · Meera edited</span></span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+      <a href="PhoneReading.dc.html" class="recent">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: #A8A29E; flex: none"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500; font-size: 15px">Grocery list</span><span style="font-size: 13px; color: var(--muted)">3 h ago</span></span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+      <a href="PhoneReading.dc.html" class="recent" style="border-bottom: 0">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: #10B981; flex: none"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500; font-size: 15px">CRDTs explained</span><span style="font-size: 13px; color: var(--muted)">Yesterday</span></span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </section>
+  </div>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(6px)"></div>
+    <div style="position: absolute; right: 20px; bottom: 104px; display: flex; flex-direction: column; gap: 14px">
+      <a href="PhoneReading.dc.html" class="fab-act"><span>Text note</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg></span></a>
+      <a href="PhoneReading.dc.html" class="fab-act"><span>Photo</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span></a>
+      <a href="PhoneReading.dc.html" class="fab-act"><span>Voice</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg></span></a>
+      <a href="PhoneInk.dc.html" class="fab-act"><span>Ink</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span></a>
+    </div>
+  </sc-if>
+  <button type="button" aria-label="{{fabLabel}}" aria-expanded="{{open}}" onClick="{{toggle}}" style="position: absolute; right: 20px; bottom: 28px; width: 60px; height: 60px; border-radius: 20px; border: 0; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(124,92,255,.45)">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px; stroke-width: 2.25; transform: {{fabRot}}; transition: transform .22s"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"aurora","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { open: false };
+  renderVals() {
+    const theme = this.props.theme || 'aurora';
+    const open = this.state.open;
+    return {
+      theme, open,
+      fabLabel: open ? 'Close quick capture' : 'Quick capture',
+      fabRot: open ? 'rotate(45deg)' : 'none',
+      toggle: () => this.setState({ open: !this.state.open })
+    };
+  }
+}
+</script>
+</body>
+</html>

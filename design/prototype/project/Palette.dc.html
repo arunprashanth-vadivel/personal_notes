@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Search and command palette</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.res{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:10px;font-size:14px}
+.res:hover{background:var(--surface-2)}
+.res-on{background:var(--active);color:var(--active-text)}
+.gh{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 12px 4px}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; position: relative; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="search" hint-size="248px,844px"></dc-import></div>
+  <main aria-hidden="true" style="flex: 999 1 560px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+    <div style="width: 240px; height: 32px; border-radius: 8px; background: var(--surface-2)"></div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <div style="height: 150px; border-radius: 16px; background: linear-gradient(135deg,#7C5CFF,#3B82F6); opacity: .6"></div>
+      <div style="height: 150px; border-radius: 16px; background: linear-gradient(135deg,#F59E0B,#F43F5E); opacity: .6"></div>
+      <div style="height: 150px; border-radius: 16px; background: linear-gradient(135deg,#10B981,#06B6D4); opacity: .6"></div>
+      <div style="height: 150px; border-radius: 16px; background: linear-gradient(135deg,#EC4899,#F97316); opacity: .6"></div>
+    </div>
+    <div style="height: 320px; border-radius: 16px; background: var(--surface-2)"></div>
+  </main>
+</div>
+
+<div class="scrim"></div>
+<div role="dialog" aria-modal="true" aria-label="Search and commands" class="panel" style="position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: min(680px, calc(100% - 32px)); overflow: hidden; box-shadow: var(--shadow), 0 30px 80px rgba(0,0,0,.35)">
+  <label style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; border-bottom: 1px solid var(--border)">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+    <input type="text" value="{{q}}" onChange="{{onQ}}" aria-label="Search notes or type a command" placeholder="Search notes, or type &gt; for commands" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 17px">
+    <kbd>Esc</kbd>
+  </label>
+  <div style="display: flex; gap: 6px; padding: 10px 14px 0; flex-wrap: wrap">
+    <span class="chip chip-accent">All</span><span class="chip">Pages</span><span class="chip">Tasks</span><span class="chip">Images (OCR)</span><span class="chip">#tags</span>
+  </div>
+  <div style="max-height: 520px; overflow: auto; padding: 4px 8px 10px">
+    <sc-if value="{{hasPages}}" hint-placeholder-val="{{ true }}">
+      <div class="gh">Pages</div>
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="3">
+        <a href="Main.dc.html" class="{{p.cls}}">
+          <span style="width: 10px; height: 10px; border-radius: 3px; background: {{p.color}}; flex: none"></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500">{{p.title}}</span><span class="muted" style="font-size: 12px">{{p.where}}</span></span>
+          <span class="muted" style="font-size: 12px">{{p.when}}</span>
+        </a>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{hasHits}}" hint-placeholder-val="{{ true }}">
+      <div class="gh">In your notes</div>
+      <sc-for list="{{hits}}" as="h" hint-placeholder-count="2">
+        <a href="Main.dc.html" class="res">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>
+          <span style="flex: 1; min-width: 0"><span class="muted">{{h.pre}}</span><mark style="background: var(--hl); color: var(--hl-text); border-radius: 3px; padding: 0 2px">{{h.match}}</mark><span class="muted">{{h.post}}</span></span>
+          <span class="muted" style="font-size: 12px; white-space: nowrap">{{h.page}}</span>
+        </a>
+      </sc-for>
+    </sc-if>
+    <div class="gh">Commands</div>
+    <sc-for list="{{cmds}}" as="c" hint-placeholder-count="4">
+      <a href="{{c.href}}" class="res">
+        <span style="width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; flex: none; font-size: 13px; font-weight: 700; color: var(--accent)">{{c.icon}}</span>
+        <span style="flex: 1">{{c.label}}</span>
+        <kbd>{{c.key}}</kbd>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <p class="muted" style="margin: 0; padding: 24px 12px; text-align: center">No pages match “{{q}}”. Press Enter to create a page with that title.</p>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted)">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl</kbd> <kbd>Enter</kbd> open in new window</span><span style="margin-left: auto">Searched on this device · works offline</span>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"aurora","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, q: 'sync' };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'aurora';
+    const q = this.state.q.trim().toLowerCase();
+    const all = [
+      { title: 'Weekly sync – Dec 2', where: 'Work › Meetings', when: '2 min ago', color: '#7C5CFF' },
+      { title: 'Sync engine design', where: 'Study › Distributed systems', when: 'Mon', color: '#10B981' },
+      { title: 'Client call – Acme', where: 'Work › Meetings', when: 'Yesterday', color: '#7C5CFF' },
+      { title: 'Trip to Goa', where: 'Trip planning', when: '1 h ago', color: '#EC4899' },
+      { title: 'Budget – December', where: 'Personal › Finance', when: 'Yesterday', color: '#F59E0B' },
+      { title: 'CRDTs explained', where: 'Study › Distributed systems', when: 'Yesterday', color: '#10B981' }
+    ];
+    const pages = all.filter((p) => !q || (p.title + ' ' + p.where).toLowerCase().includes(q)).slice(0, 4).map((p, i) => Object.assign({}, p, { cls: i === 0 ? 'res res-on' : 'res' }));
+    const hitsAll = [
+      { pre: '…laptop and phone stay in ', match: 'sync', post: ' through the live channel…', page: 'CRDTs explained', k: 'sync' },
+      { pre: 'Weekly ', match: 'sync', post: ' moved to Thursdays from January', page: '1:1 notes', k: 'sync' },
+      { pre: 'Book ', match: 'hotel', post: ' near Baga beach, 3 nights', page: 'Trip to Goa', k: 'hotel' }
+    ];
+    const hits = q ? hitsAll.filter((h) => h.k.includes(q) || q.includes(h.k)) : [];
+    const cmds = [
+      { icon: '+', label: 'New page in Meetings', key: 'Ctrl N', href: 'Main.dc.html' },
+      { icon: '⇄', label: 'Sync now', key: 'F5', href: 'Home.dc.html' },
+      { icon: '◎', label: 'Open graph view', key: 'Ctrl G', href: 'Graph.dc.html' },
+      { icon: '▶', label: 'Present this page', key: 'Ctrl ⇧ ↵', href: 'Present.dc.html' }
+    ];
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }),
+      q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }),
+      pages, hasPages: pages.length > 0, hits, hasHits: hits.length > 0, cmds,
+      empty: !!q && pages.length === 0 && hits.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
