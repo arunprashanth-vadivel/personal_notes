@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Unlock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--scrim:rgba(250,250,249,.72);--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--scrim:rgba(15,17,23,.7)}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--scrim:rgba(10,12,20,.66)}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--scrim:rgba(0,0,0,.72)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(124,92,255,.45)}100%{box-shadow:0 0 0 22px rgba(124,92,255,0)}}
+@media (prefers-reduced-motion:no-preference){.ring{animation:ring 2s ease-out infinite}}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; padding: 72px 16px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="width: 180px; height: 26px; border-radius: 8px; background: var(--surface-2)"></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px">
+      <div style="height: 104px; border-radius: 16px; background: linear-gradient(135deg,#7C5CFF,#3B82F6)"></div>
+      <div style="height: 104px; border-radius: 16px; background: linear-gradient(135deg,#F59E0B,#E11D48)"></div>
+      <div style="height: 104px; border-radius: 16px; background: linear-gradient(135deg,#059669,#0891B2)"></div>
+      <div style="height: 104px; border-radius: 16px; background: linear-gradient(135deg,#DB2777,#EA580C)"></div>
+    </div>
+    <div style="height: 52px; border-radius: 12px; background: var(--surface-2); margin-top: 18px"></div>
+    <div style="height: 52px; border-radius: 12px; background: var(--surface-2)"></div>
+    <div style="height: 52px; border-radius: 12px; background: var(--surface-2)"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(22px)"></div>
+
+  <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 96px 28px 40px; display: flex; flex-direction: column; align-items: center; text-align: center">
+    <span style="width: 64px; height: 64px; border-radius: 20px; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 30px; height: 30px"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+    <h1 style="margin: 20px 0 0; font-size: 24px; line-height: 32px; font-weight: 600">Notes locked</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; color: var(--muted); max-width: 280px">Touch the fingerprint sensor to open your notes.</p>
+
+    <sc-if value="{{fingerprint}}" hint-placeholder-val="{{ true }}">
+      <a href="PhoneHome.dc.html" class="ring" aria-label="Unlock with fingerprint" style="margin-top: 72px; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border); color: var(--accent)">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 48px; height: 48px; stroke-width: 1.5"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .13-5.35 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg>
+      </a>
+      <button type="button" onClick="{{usePass}}" style="margin-top: auto; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--accent); font-weight: 600; font-size: 15px">Use passphrase instead</button>
+    </sc-if>
+
+    <sc-if value="{{passMode}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 48px; width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left">
+        <label for="unlock-pp" style="font-size: 13px; font-weight: 600">Notes passphrase</label>
+        <input id="unlock-pp" type="password" placeholder="Enter your passphrase" autocomplete="current-password" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 16px">
+        <a href="PhoneHome.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--grad); color: #05060A; font-weight: 600; font-size: 15px">Unlock</a>
+        <button type="button" style="height: 44px; border: 0; background: transparent; color: var(--accent); font-weight: 600">Use recovery key</button>
+      </div>
+      <button type="button" onClick="{{useFinger}}" style="margin-top: auto; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--accent); font-weight: 600; font-size: 15px">Use fingerprint</button>
+    </sc-if>
+
+    <p style="margin: 16px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>End-to-end encrypted. Google can't read your notes.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"amoled","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { pass: false };
+  renderVals() {
+    return {
+      theme: this.props.theme || 'amoled',
+      fingerprint: !this.state.pass,
+      passMode: this.state.pass,
+      usePass: () => this.setState({ pass: true }),
+      useFinger: () => this.setState({ pass: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

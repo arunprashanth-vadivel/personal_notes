@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Version history</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.ver{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:0;background:transparent;text-align:left;width:100%;cursor:pointer}
+.ver:hover{background:var(--surface-2)}
+.ver[aria-pressed="true"]{background:var(--active);color:var(--active-text)}
+.add{background:rgba(22,163,74,.18);border-radius:3px;padding:0 2px}
+.del{background:rgba(225,29,72,.16);text-decoration:line-through;border-radius:3px;padding:0 2px;color:var(--danger)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <div style="min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 20px; box-sizing: border-box; border-bottom: 1px solid var(--border); background: var(--surface)">
+      <a href="Main.dc.html" class="btn-2 btn-sm"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back to page</a>
+      <span style="font-weight: 600">Weekly sync – Dec 2</span><span class="muted">· {{label}}</span>
+      <label style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" class="check" checked="{{diff}}" onChange="{{tDiff}}">Highlight changes</label>
+      <button type="button" class="btn btn-sm" onClick="{{restore}}" disabled="{{isCurrent}}" style="opacity: {{restoreOp}}">Restore this version</button>
+    </div>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="margin: 16px auto 0; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 13px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--live)"><path d="M20 6 9 17l-5-5"></path></svg>Restored. The version you replaced is still in this list.</div></sc-if>
+    <div class="dots" style="flex: 1; padding: 32px 48px">
+      <article class="panel" style="max-width: 640px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.6">
+        <h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600">Weekly sync – Dec 2</h1>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Agenda</h2>
+        <ul style="margin: 0; padding-left: 22px">
+          <li>Release status — v2.3 is <sc-if value="{{v2}}" hint-placeholder-val="{{ true }}"><span class="{{cDel}}">at risk</span> </sc-if><sc-if value="{{v1}}" hint-placeholder-val="{{ false }}"><span class="{{cAdd}}">on track</span></sc-if><sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">at risk</sc-if></li>
+          <li>Hiring — two interviews this week</li>
+          <sc-if value="{{hasDesign}}" hint-placeholder-val="{{ true }}"><li><span class="{{cAdd2}}">Design review for the new onboarding</span></li></sc-if>
+        </ul>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" class="check">Send slides to the team</label>
+          <sc-if value="{{hasRoom}}" hint-placeholder-val="{{ true }}"><label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" class="check" checked><span class="{{cAdd2}}">Book room for Thursday</span></label></sc-if>
+        </div>
+      </article>
+    </div>
+  </main>
+  <aside aria-label="Versions" style="flex: 0 0 320px; box-sizing: border-box; padding: 16px 12px; border-left: 1px solid var(--border); background: var(--sidebar); display: flex; flex-direction: column; gap: 4px">
+    <h2 style="margin: 4px 12px 10px; font-size: 16px; font-weight: 600">Version history</h2>
+    <sc-for list="{{vers}}" as="v" hint-placeholder-count="6">
+      <div class="muted" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 10px 12px 2px" hidden="{{v.noHead}}">{{v.head}}</div>
+      <button type="button" class="ver" aria-pressed="{{v.on}}" onClick="{{v.pick}}">
+        <span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: {{v.dot}}; flex: none"></span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">{{v.time}}</span><span style="font-size: 13px; opacity: .85">{{v.who}}</span><span style="font-size: 12px; opacity: .7">{{v.what}}</span></span>
+      </button>
+    </sc-for>
+    <p class="muted" style="margin: auto 12px 0; font-size: 12px">Snapshots are saved on each device and in Drive's revision history, all encrypted.</p>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, v: 1, diff: true, toast: false };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'light';
+    const v = this.state.v, diff = this.state.diff;
+    const list = [
+      { head: 'Today', time: '11:17 · current', who: 'Phone · you', what: 'Changed “at risk” to “on track”', dot: 'var(--live)' },
+      { head: '', time: '11:15', who: 'Laptop · you', what: 'Added design review, booked room', dot: '#7C5CFF' },
+      { head: '', time: '10:52', who: 'Laptop · you', what: 'Created the page', dot: '#7C5CFF' },
+      { head: 'Yesterday', time: '18:40', who: 'Meera', what: 'Viewed only', dot: '#F97316' }
+    ];
+    const vers = list.map((x, i) => ({ head: x.head, noHead: !x.head, time: x.time, who: x.who, what: x.what, dot: x.dot, on: i + 1 === v, pick: () => this.setState({ v: i + 1, toast: false }) }));
+    const k = Math.min(v, 3);
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }), vers,
+      label: v === 1 ? 'current version' : list[v - 1].time + ', ' + list[v - 1].who,
+      v1: k === 1, v2: k === 1 && diff, v3: k >= 2,
+      cDel: diff ? 'del' : '', cAdd: diff && k === 1 ? 'add' : '', cAdd2: diff && k === 2 ? 'add' : '',
+      hasDesign: k <= 2, hasRoom: k <= 2,
+      diff, tDiff: () => this.setState({ diff: !this.state.diff }),
+      isCurrent: v === 1, restoreOp: v === 1 ? 0.45 : 1,
+      restore: () => this.setState({ v: 1, toast: true }), toast: this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Calendar.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Calendar, timeline & daily notes",
+      "w": 1440,
+      "x": 1520,
+      "y": 2480
+    },
+    "Flashcards.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Flashcards review",
+      "w": 1440,
+      "x": 3040,
+      "y": 2480
+    },
+    "Graph.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Graph view",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "History.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Version history",
+      "w": 1440,
+      "x": 3040,
+      "y": 3720
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Home",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Insights.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Insights",
+      "w": 1440,
+      "x": 4560,
+      "y": 2480
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Page canvas",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MindMap.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Mind map view",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Palette.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Search & command palette",
+      "w": 1440,
+      "x": 3040,
+      "y": 1240
+    },
+    "PhoneHome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Home",
+      "w": 390,
+      "x": 470,
+      "y": 4960
+    },
+    "PhoneInk.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Page, canvas + ink",
+      "w": 390,
+      "x": 1410,
+      "y": 4960
+    },
+    "PhoneReading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Page, reading view",
+      "w": 390,
+      "x": 940,
+      "y": 4960
+    },
+    "PhoneSearch.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Search",
+      "w": 390,
+      "x": 1880,
+      "y": 4960
+    },
+    "PhoneSettings.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Settings",
+      "w": 390,
+      "x": 2820,
+      "y": 4960
+    },
+    "PhoneTasks.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Tasks",
+      "w": 390,
+      "x": 2350,
+      "y": 4960
+    },
+    "PhoneUnlock.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Phone · Unlock",
+      "w": 390,
+      "x": 0,
+      "y": 4960
+    },
+    "Present.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Presentation mode",
+      "w": 1440,
+      "x": 6080,
+      "y": 2480
+    },
+    "Restore.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · First sync / restore",
+      "w": 1440,
+      "x": 1520,
+      "y": 1240
+    },
+    "Settings.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Settings",
+      "w": 1440,
+      "x": 4560,
+      "y": 1240
+    },
+    "Setup.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · First-time setup (passphrase + recovery key)",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Share.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Share notebook dialog",
+      "w": 1440,
+      "x": 0,
+      "y": 3720
+    },
+    "Shared.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Shared page: live cursors & comments",
+      "w": 1440,
+      "x": 1520,
+      "y": 3720
+    },
+    "Sidebar.dc.html": {
+      "h": 844,
+      "title": "Component · Sidebar",
+      "w": 248,
+      "x": 0,
+      "y": 6300
+    },
+    "Tasks.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Task board & tags",
+      "w": 1440,
+      "x": 0,
+      "y": 2480
+    },
+    "Topbar.dc.html": {
+      "h": 56,
+      "is_interactive": true,
+      "title": "Component · Top bar",
+      "w": 1440,
+      "x": 328,
+      "y": 6300
+    },
+    "Trash.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Trash",
+      "w": 1440,
+      "x": 6080,
+      "y": 1240
+    },
+    "Welcome.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Laptop · Welcome / sign in",
+      "w": 1440,
+      "x": 0,
+      "y": 1240
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-15T10:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "howTo",
+    "t6"
+  ],
+  "notes": {
+    "howTo": {
+      "fill": "purple",
+      "size": 24,
+      "text": "How to review\n\n• Press Play on any screen to click through it.\n• Laptop screens: the sun / moon / sparkle / dot buttons in the top bar switch Light, Dark, Aurora and AMOLED.\n• Every screen also has a Theme switch in its Tweaks.\n• Start at Welcome → setup → restore → Home. From Home: search bar → command palette; sidebar → Tasks, Calendar, Flashcards, Insights, Trash; ⚙ → Settings.\n• On a page: Share → share dialog; clock → version history; Slides → presentation mode.\n\nLeave comments anywhere on the canvas.",
+      "w": 380,
+      "x": 3290,
+      "y": 4960
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Laptop · Core screens",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Laptop · Start, search, settings & trash",
+      "w": 240,
+      "x": 0,
+      "y": 940
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Laptop · Explore: tasks, calendar, flashcards, insights, slides",
+      "w": 240,
+      "x": 0,
+      "y": 2180
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Laptop · Sharing & history",
+      "w": 240,
+      "x": 0,
+      "y": 3420
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 3270,
+      "text": "Phone · Android app",
+      "w": 240,
+      "x": 0,
+      "y": 4660
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 1768,
+      "text": "Shared components",
+      "w": 240,
+      "x": 0,
+      "y": 6000
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Home.dc.html",
+    "MindMap.dc.html",
+    "Graph.dc.html",
+    "Setup.dc.html",
+    "PhoneUnlock.dc.html",
+    "PhoneHome.dc.html",
+    "PhoneReading.dc.html",
+    "PhoneInk.dc.html",
+    "Sidebar.dc.html",
+    "Topbar.dc.html",
+    "Tasks.dc.html",
+    "Welcome.dc.html",
+    "Restore.dc.html",
+    "Palette.dc.html",
+    "Settings.dc.html",
+    "Trash.dc.html",
+    "Calendar.dc.html",
+    "Flashcards.dc.html",
+    "Insights.dc.html",
+    "Present.dc.html",
+    "Share.dc.html",
+    "Shared.dc.html",
+    "History.dc.html",
+    "PhoneSearch.dc.html",
+    "PhoneTasks.dc.html",
+    "PhoneSettings.dc.html"
+  ],
+  "pages": [],
+  "title": "Personal Notes — Full app design"
+}

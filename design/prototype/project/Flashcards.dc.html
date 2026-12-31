@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Flashcards review</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.grade{flex:1 1 120px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;cursor:pointer}
+.grade:hover{background:var(--surface-2)}
+.grade span{font-size:12px;font-weight:500;color:var(--muted)}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+<dc-import name="Topbar" theme="{{theme}}" on-theme="{{setTheme}}" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+  <div style="flex: 0 0 248px; display: flex"><dc-import name="Sidebar" theme="{{theme}}" active="flashcards" hint-size="248px,844px"></dc-import></div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px; display: flex; justify-content: center">
+    <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <div style="flex: 1; min-width: 240px">
+          <div class="muted" style="font-size: 13px">Study › Distributed systems</div>
+          <h1 style="margin: 2px 0 0; font-size: 28px; line-height: 36px; font-weight: 600">Review · {{left}} cards left</h1>
+        </div>
+        <span class="chip">Made from lines like <b style="color: var(--text)">Question :: Answer</b></span>
+      </div>
+      <div style="height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden"><span style="display: block; height: 100%; width: {{pct}}%; background: var(--grad)"></span></div>
+
+      <sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+        <div class="panel" style="min-height: 360px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; position: relative">
+          <span class="chip" style="position: absolute; top: 16px; left: 16px">{{card.deck}}</span>
+          <span class="muted" style="position: absolute; top: 20px; right: 20px; font-size: 13px">Card {{num}} of 12</span>
+          <div style="font-size: 26px; line-height: 36px; font-weight: 600; max-width: 560px">{{card.q}}</div>
+          <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+            <div style="width: 80px; height: 1px; background: var(--border)"></div>
+            <div style="font-size: 18px; line-height: 28px; max-width: 560px">{{card.a}}</div>
+            <a href="Main.dc.html" class="muted" style="font-size: 13px">From “{{card.page}}” ↗</a>
+          </sc-if>
+        </div>
+        <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="btn" onClick="{{show}}" style="height: 52px; font-size: 15px">Show answer <kbd style="background: transparent; color: inherit; border-color: currentColor; opacity: .7">Space</kbd></button>
+        </sc-if>
+        <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="How well did you remember?" style="display: flex; flex-wrap: wrap; gap: 10px">
+            <button type="button" class="grade" onClick="{{next}}" style="color: var(--danger)">Again<span>&lt; 1 min</span></button>
+            <button type="button" class="grade" onClick="{{next}}">Hard<span>2 days</span></button>
+            <button type="button" class="grade" onClick="{{next}}" style="color: var(--accent)">Good<span>4 days</span></button>
+            <button type="button" class="grade" onClick="{{next}}" style="color: var(--live)">Easy<span>9 days</span></button>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+        <div class="panel" style="padding: 56px 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+          <span style="width: 64px; height: 64px; border-radius: 20px; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width: 30px; height: 30px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <h2 style="margin: 0; font-size: 22px; font-weight: 600">All done for today</h2>
+          <p class="muted" style="margin: 0">12 cards reviewed · next review tomorrow (5 cards) · streak 9 days</p>
+          <div style="display: flex; gap: 10px; margin-top: 8px"><button type="button" class="btn-2" onClick="{{restart}}">Review again</button><a href="Insights.dc.html" class="btn">See insights</a></div>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div class="card" style="flex: 1 1 160px; padding: 14px 16px"><div class="muted" style="font-size: 12px">Due today</div><div style="font-size: 22px; font-weight: 600">12</div></div>
+        <div class="card" style="flex: 1 1 160px; padding: 14px 16px"><div class="muted" style="font-size: 12px">Cards in this notebook</div><div style="font-size: 22px; font-weight: 600">86</div></div>
+        <div class="card" style="flex: 1 1 160px; padding: 14px 16px"><div class="muted" style="font-size: 12px">Remembered last week</div><div style="font-size: 22px; font-weight: 600">91%</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, i: 0, shown: false };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const deck = [
+      { q: 'What is a CRDT?', a: 'A data type that can be edited on several devices at once and always merges to the same result, with no conflicts to resolve by hand.', page: 'CRDTs explained', deck: 'CRDTs' },
+      { q: 'Why does each device write only its own Drive file?', a: 'So two devices never overwrite the same file. Each reads everyone’s files and merges them.', page: 'Sync engine design', deck: 'Sync' },
+      { q: 'What does Argon2id protect against?', a: 'Guessing a passphrase quickly: it makes every guess cost memory and time.', page: 'Encryption basics', deck: 'Security' },
+      { q: 'What is spaced repetition?', a: 'Reviewing a card just before you would forget it, with the gap growing each time you remember.', page: 'Spaced repetition', deck: 'Learning' }
+    ];
+    const i = this.state.i;
+    const done = i >= 12;
+    const card = deck[i % deck.length];
+    return {
+      theme, setTheme: (t) => this.setState({ theme: t }),
+      card, num: i + 1, left: Math.max(12 - i, 0), pct: Math.round(i / 12 * 100),
+      active: !done, finished: done,
+      shown: this.state.shown, hidden: !this.state.shown,
+      show: () => this.setState({ shown: true }),
+      next: () => this.setState({ i: this.state.i + 1, shown: false }),
+      restart: () => this.setState({ i: 0, shown: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

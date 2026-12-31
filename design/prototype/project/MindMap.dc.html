@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop · Mind map view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.app{--bg:#FAFAF9;--surface:#FFFFFF;--surface-2:#F5F5F4;--sidebar:#F3F2EF;--text:#1C1917;--muted:#57534E;--border:#E7E5E4;--accent:#5B3DF5;--accent-soft:rgba(107,78,255,.10);--active:rgba(107,78,255,.10);--active-text:#4A2FD9;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#D6D3D1;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);--live:#15803D;--grad:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--b1:#0891B2;--b2:#D97706;--b3:#6B4EFF;--b4:#DB2777;--b5:#16A34A;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{--bg:#0F1117;--surface:#171A23;--surface-2:#1E2230;--sidebar:#13161F;--text:#E7E9EE;--muted:#A3ABBA;--border:#262B38;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--active:rgba(160,140,255,.14);--active-text:#C4B8FF;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#2A3040;--shadow:0 0 0 1px #262B38,0 8px 24px rgba(0,0,0,.35);--live:#4ADE80;--b1:#22D3EE;--b2:#FBBF24;--b3:#A08CFF;--b4:#F472B6;--b5:#4ADE80}
+.app[data-theme="aurora"]{--bg:#0A0C14;--surface:#111526;--surface-2:#191E33;--sidebar:rgba(17,21,38,.78);--text:#ECEDF5;--muted:#A7ADC4;--border:rgba(139,116,255,.22);--accent:#A996FF;--accent-soft:rgba(124,92,255,.18);--active:linear-gradient(90deg,rgba(124,92,255,.34),rgba(34,211,238,.14));--active-text:#FFFFFF;--btn:linear-gradient(135deg,#7C5CFF 0%,#22D3EE 100%);--on-btn:#05060A;--dot:#262C45;--shadow:0 0 0 1px rgba(139,116,255,.20),0 12px 32px rgba(0,0,0,.45);--live:#4ADE80;--b1:#22D3EE;--b2:#FBBF24;--b3:#A996FF;--b4:#F472B6;--b5:#4ADE80}
+.app[data-theme="amoled"]{--bg:#000000;--surface:#0B0B0F;--surface-2:#141419;--sidebar:#050507;--text:#E7E9EE;--muted:#A1A1AA;--border:#1F1F27;--accent:#A08CFF;--accent-soft:rgba(160,140,255,.14);--active:rgba(160,140,255,.16);--active-text:#C4B8FF;--btn:#6B4EFF;--on-btn:#FFFFFF;--dot:#1C1C24;--shadow:0 0 0 1px #1F1F27;--live:#4ADE80;--b1:#22D3EE;--b2:#FBBF24;--b3:#A08CFF;--b4:#F472B6;--b5:#4ADE80}
+.app[data-theme="aurora"] .wire path{filter:drop-shadow(0 0 5px currentColor)}
+.dots{background-image:radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px);background-size:24px 24px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:16px;height:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0;background:transparent;color:var(--muted)}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.hov:hover{background:var(--surface-2)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.seg button,.seg a{height:28px;min-width:30px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:500;box-sizing:border-box}
+.seg button[aria-pressed="true"],.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.wire{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.wire path{fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round}
+.branch{position:absolute;height:40px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:15px;font-weight:600;background:var(--surface);color:var(--text)}
+.leaf{position:absolute;height:34px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;border-radius:10px;font-size:14px;background:var(--surface);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow)}
+.leaf-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.out-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;font-size:14px}
+.out-row:hover{background:var(--surface-2)}
+.badge{min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-direction: column">
+
+<header style="min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 16px; box-sizing: border-box; border-bottom: 1px solid var(--border); background: var(--surface)">
+  <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px">
+    <span style="width: 28px; height: 28px; border-radius: 8px; background: var(--grad); display: flex; align-items: center; justify-content: center; color: #05060A"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+    <span style="font-weight: 600; font-size: 15px">Personal Notes</span>
+  </a>
+  <span style="color: var(--muted)">/</span>
+  <span style="font-size: 14px; color: var(--muted)">Trip planning ›</span>
+  <span style="font-size: 14px; font-weight: 600">Trip to Goa</span>
+  <nav class="seg" aria-label="Page views" style="margin-left: auto">
+    <a href="Main.dc.html">Page</a>
+    <a href="MindMap.dc.html">Outline</a>
+    <a href="MindMap.dc.html" class="on" aria-current="page"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>Mind map</a>
+    <a href="Present.dc.html">Slides</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Theme">
+    <button type="button" aria-label="Light theme" aria-pressed="{{isLight}}" onClick="{{setLight}}" style="padding: 0 8px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+    <button type="button" aria-label="Dark theme" aria-pressed="{{isDark}}" onClick="{{setDark}}" style="padding: 0 8px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+    <button type="button" aria-label="Aurora theme" aria-pressed="{{isAurora}}" onClick="{{setAurora}}" style="padding: 0 8px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg></button>
+    <button type="button" aria-label="AMOLED black theme" aria-pressed="{{isAmoled}}" onClick="{{setAmoled}}" style="padding: 0 8px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" style="fill: currentColor"></circle></svg></button>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 844px">
+
+  <aside aria-label="Outline" style="flex: 0 0 288px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--sidebar); border-right: 1px solid var(--border)">
+    <h2 style="margin: 0 8px 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted)">Outline</h2>
+    <p style="margin: 0 8px 12px; font-size: 13px; color: var(--muted)">Built from your headings and bullets. Edit the page and the map follows.</p>
+    <div class="out-row" style="font-weight: 600">Trip to Goa</div>
+    <div class="out-row" style="padding-left: 20px"><span class="leaf-dot" style="background: var(--b1)"></span>Travel</div>
+    <div class="out-row" style="padding-left: 40px; color: var(--muted)">Flights</div>
+    <div class="out-row" style="padding-left: 40px; color: var(--muted)">Train backup</div>
+    <div class="out-row" style="padding-left: 20px"><span class="leaf-dot" style="background: var(--b2)"></span>Stay</div>
+    <div class="out-row" style="padding-left: 40px; color: var(--muted)">Beach resort</div>
+    <div class="out-row" style="padding-left: 40px; color: var(--muted)">Homestay option</div>
+    <div class="out-row" style="padding-left: 20px"><span class="leaf-dot" style="background: var(--b3)"></span>To do</div>
+    <div class="out-row" style="padding-left: 20px"><span class="leaf-dot" style="background: var(--b4)"></span>Food</div>
+    <div class="out-row" style="padding-left: 20px"><span class="leaf-dot" style="background: var(--b5)"></span>Budget</div>
+
+    <h2 style="margin: 24px 8px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted)">Backlinks · 2</h2>
+    <a href="Main.dc.html" class="out-row"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>Weekly sync – Dec 2</a>
+    <a href="Main.dc.html" class="out-row"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>Holiday ideas 2027</a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; position: relative; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface)">
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" aria-pressed="false">Right</button>
+        <button type="button" aria-pressed="true">Radial</button>
+        <button type="button" aria-pressed="false">Down</button>
+      </div>
+      <button type="button" class="hov" onClick="{{foldAll}}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: transparent; font-size: 13px; font-weight: 500">Fold all</button>
+      <button type="button" class="hov" onClick="{{unfoldAll}}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: transparent; font-size: 13px; font-weight: 500">Unfold all</button>
+      <button type="button" style="margin-left: auto; height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; border: 0; background: var(--btn); color: var(--on-btn); font-size: 13px; font-weight: 600"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>Export</button>
+    </div>
+
+    <div class="dots" style="flex: 1; min-height: 720px; overflow: auto; position: relative">
+      <div style="position: relative; width: 1040px; height: 640px; margin: 24px auto">
+
+        <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640">
+          <path style="color: var(--b1)" d="M432 320 C 402 320, 402 152, 372 152"></path>
+          <path style="color: var(--b2)" d="M432 320 C 402 320, 402 432, 372 432"></path>
+          <path style="color: var(--b3)" d="M608 320 C 638 320, 638 112, 668 112"></path>
+          <path style="color: var(--b4)" d="M608 320 L 668 320"></path>
+          <path style="color: var(--b5)" d="M608 320 C 638 320, 638 528, 668 528"></path>
+        </svg>
+        <sc-if value="{{openTravel}}" hint-placeholder-val="{{ true }}">
+          <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640" style="color: var(--b1)"><path d="M252 152 C 231 152, 231 109, 210 109"></path><path d="M252 152 C 231 152, 231 189, 210 189"></path></svg>
+          <div class="leaf" style="left: 60px; top: 92px; width: 150px"><span class="leaf-dot" style="background: var(--b1)"></span>Flights</div>
+          <div class="leaf" style="left: 60px; top: 172px; width: 150px"><span class="leaf-dot" style="background: var(--b1)"></span>Train backup</div>
+        </sc-if>
+        <sc-if value="{{openStay}}" hint-placeholder-val="{{ true }}">
+          <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640" style="color: var(--b2)"><path d="M252 432 C 231 432, 231 389, 210 389"></path><path d="M252 432 C 231 432, 231 469, 210 469"></path></svg>
+          <div class="leaf" style="left: 60px; top: 372px; width: 150px"><span class="leaf-dot" style="background: var(--b2)"></span>Beach resort</div>
+          <div class="leaf" style="left: 60px; top: 452px; width: 150px"><span class="leaf-dot" style="background: var(--b2)"></span>Homestay option</div>
+        </sc-if>
+        <sc-if value="{{openTodo}}" hint-placeholder-val="{{ true }}">
+          <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640" style="color: var(--b3)"><path d="M788 112 C 818 112, 818 69, 848 69"></path><path d="M788 112 L 848 112"></path><path d="M788 112 C 818 112, 818 155, 848 155"></path></svg>
+          <div class="leaf" style="left: 848px; top: 52px; width: 172px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-label="Not done" role="img" style="color: var(--b3)"><rect width="18" height="18" x="3" y="3" rx="4"></rect></svg>Book hotel</div>
+          <div class="leaf" style="left: 848px; top: 95px; width: 172px; color: var(--muted)"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-label="Done" role="img" style="color: var(--b3)"><rect width="18" height="18" x="3" y="3" rx="4"></rect><path d="m8 12 3 3 5-6"></path></svg><s>Pack bags</s></div>
+          <div class="leaf" style="left: 848px; top: 138px; width: 172px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-label="Not done" role="img" style="color: var(--b3)"><rect width="18" height="18" x="3" y="3" rx="4"></rect></svg>Rent a scooter</div>
+        </sc-if>
+        <sc-if value="{{openFood}}" hint-placeholder-val="{{ true }}">
+          <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640" style="color: var(--b4)"><path d="M788 320 C 818 320, 818 277, 848 277"></path><path d="M788 320 C 818 320, 818 361, 848 361"></path></svg>
+          <div class="leaf" style="left: 848px; top: 260px; width: 172px"><span class="leaf-dot" style="background: var(--b4)"></span>Seafood shacks</div>
+          <div class="leaf" style="left: 848px; top: 344px; width: 172px"><span class="leaf-dot" style="background: var(--b4)"></span>Bebinca dessert</div>
+        </sc-if>
+        <sc-if value="{{openBudget}}" hint-placeholder-val="{{ true }}">
+          <svg class="wire" aria-hidden="true" width="1040" height="640" viewBox="0 0 1040 640" style="color: var(--b5)"><path d="M788 528 C 818 528, 818 485, 848 485"></path><path d="M788 528 C 818 528, 818 565, 848 565"></path></svg>
+          <div class="leaf" style="left: 848px; top: 468px; width: 172px"><span class="leaf-dot" style="background: var(--b5)"></span>Total ₹30,000</div>
+          <div class="leaf" style="left: 848px; top: 548px; width: 172px"><span class="leaf-dot" style="background: var(--b5)"></span>Flights ₹9,500</div>
+        </sc-if>
+
+        <button type="button" class="branch" aria-expanded="{{openTravel}}" onClick="{{tTravel}}" style="left: 252px; top: 132px; width: 120px; border: 1.5px solid var(--b1)">Travel<sc-if value="{{foldTravel}}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: var(--b1); color: #05060A">+2</span></sc-if></button>
+        <button type="button" class="branch" aria-expanded="{{openStay}}" onClick="{{tStay}}" style="left: 252px; top: 412px; width: 120px; border: 1.5px solid var(--b2)">Stay<sc-if value="{{foldStay}}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: var(--b2); color: #05060A">+2</span></sc-if></button>
+        <button type="button" class="branch" aria-expanded="{{openTodo}}" onClick="{{tTodo}}" style="left: 668px; top: 92px; width: 120px; border: 1.5px solid var(--b3)">To do<sc-if value="{{foldTodo}}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: var(--b3); color: #05060A">+3</span></sc-if></button>
+        <button type="button" class="branch" aria-expanded="{{openFood}}" onClick="{{tFood}}" style="left: 668px; top: 300px; width: 120px; border: 1.5px solid var(--b4)">Food<sc-if value="{{foldFood}}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: var(--b4); color: #05060A">+2</span></sc-if></button>
+        <button type="button" class="branch" aria-expanded="{{openBudget}}" onClick="{{tBudget}}" style="left: 668px; top: 508px; width: 120px; border: 1.5px solid var(--b5)">Budget<sc-if value="{{foldBudget}}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: var(--b5); color: #05060A">+2</span></sc-if></button>
+
+        <div style="position: absolute; left: 432px; top: 292px; width: 176px; height: 56px; box-sizing: border-box; border-radius: 16px; background: var(--grad); color: #05060A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; box-shadow: 0 10px 30px rgba(124,92,255,.35)">Trip to Goa</div>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 12px; color: var(--muted)">
+      <span>Click a branch to fold it</span>
+      <span><kbd style="font: 600 11px Inter, sans-serif; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border)">Tab</kbd> child</span>
+      <span><kbd style="font: 600 11px Inter, sans-serif; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border)">Enter</kbd> sibling</span>
+      <span><kbd style="font: 600 11px Inter, sans-serif; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border)">Space</kbd> fold</span>
+    </div>
+    <div style="position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow)">
+      <button type="button" class="icon-btn" aria-label="Zoom out" style="width: 30px; height: 30px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+      <span style="min-width: 44px; text-align: center; font-size: 12px; font-weight: 600">100%</span>
+      <button type="button" class="icon-btn" aria-label="Zoom in" style="width: 30px; height: 30px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+      <button type="button" class="icon-btn" aria-label="Fit to screen" style="width: 30px; height: 30px"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","aurora","amoled"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { theme: null, fold: { travel: false, stay: false, todo: false, food: false, budget: false } };
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const set = (t) => () => this.setState({ theme: t });
+    const f = this.state.fold;
+    const tog = (k) => () => this.setState({ fold: Object.assign({}, this.state.fold, { [k]: !this.state.fold[k] }) });
+    const all = (v) => () => this.setState({ fold: { travel: v, stay: v, todo: v, food: v, budget: v } });
+    return {
+      theme,
+      isLight: theme === 'light', isDark: theme === 'dark', isAurora: theme === 'aurora', isAmoled: theme === 'amoled',
+      setLight: set('light'), setDark: set('dark'), setAurora: set('aurora'), setAmoled: set('amoled'),
+      openTravel: !f.travel, openStay: !f.stay, openTodo: !f.todo, openFood: !f.food, openBudget: !f.budget,
+      foldTravel: f.travel, foldStay: f.stay, foldTodo: f.todo, foldFood: f.food, foldBudget: f.budget,
+      tTravel: tog('travel'), tStay: tog('stay'), tTodo: tog('todo'), tFood: tog('food'), tBudget: tog('budget'),
+      foldAll: all(true), unfoldAll: all(false)
+    };
+  }
+}
+</script>
+</body>
+</html>
