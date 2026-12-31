@@ -1,16 +1,18 @@
 # Personal Notes: Product & Technical Plan
 
-> A OneNote-style notes app, mainly for **personal use**, with a full-featured canvas page and a polished modern design. It can also turn your notes into **mind maps, graphs, timelines, task boards and flashcards**. You sign in with your Gmail, and notes sync **instantly** between your **Windows laptop** and your **Android phone**, **end-to-end encrypted**. You can also **share notebooks** with people you choose and edit together live. It uses only free Google services (Drive + Firebase); there is no server of your own to host and nothing to pay for.
+> A OneNote-style notes app, mainly for **personal use**, with a full-featured canvas page and a polished modern design. It can also turn your notes into **mind maps, graphs, timelines, task boards and flashcards**. You sign in with your Gmail, and notes sync **within seconds** between your **Windows laptop** and your **Android phone**, **end-to-end encrypted**. Sharing notebooks with other people is planned for later and needs a new design without a live channel (v8). It uses only a free Google service (Google Drive); there is no server of your own to host and nothing to pay for.
 >
-> **Status:** Phase 1 started (Phase 0 is waiting on the Google setup) · **Version:** 7 · **Updated:** 2026-12-29
+> **Status:** Phase 1 in progress; Google setup under way · **Version:** 8 (Drive-only) · **Updated:** 2026-12-31
+>
+> **Version 8 change:** Firebase is no longer used. Sync goes through Google Drive alone, so changes reach your other device in about 5–10 seconds instead of under a second. Sections that still mention Firebase, the live channel or live co-editing (§9.1–9.4, §9.9, §10.7, §11.4, Phase 4) describe the version-7 design and are kept for reference; where they disagree, this note and §9.0 win.
 
 ### Confirmed decisions
 | Decision | Choice |
 |---|---|
 | Who uses it | Mainly you, plus people you choose to share notebooks with (they install the app and sign in with their own Google account) |
-| Hosting | **No server of your own**, no website, no app stores. Uses two free Google services, **Google Drive** and **Firebase Realtime Database**. Nothing to deploy or maintain except a small security-rules file |
-| Sync account | **Google**: Gmail sign-in; **Google Drive** for permanent storage; **Firebase** for the instant live channel |
-| Sync speed | **Instant**: under 1 second (usually ~0.3 s) when both devices are online with the app open |
+| Hosting | **No server of your own**, no website, no app stores. Uses one free Google service, **Google Drive** (hidden `appDataFolder`). Nothing to deploy or maintain |
+| Sync account | **Google**: Gmail sign-in (Google Identity Services in the browser, native Google Play services sign-in on Android); **Google Drive** for all sync |
+| Sync speed | **Within seconds**: about 5–10 s when both devices are online with the app open (save ~2 s after an edit, check every 5 s) |
 | Sharing | **Share notebooks** by email as Viewer or Editor; **live co-editing** with cursors, presence and comments; still end-to-end encrypted |
 | Devices | **Windows laptop + Android phone** |
 | End-to-end encryption | **Yes, from day one.** Google can't read your notes |
@@ -636,6 +638,14 @@ Rules:
 ---
 
 ## 9. How sync works (without a server)
+
+### 9.0 Version 8: Drive only
+- There is **no live channel**. Each device saves its own encrypted copy of a document to Drive about **2 s** after you stop editing, and checks Drive for the other devices' copies every **5 s** while the app is open.
+- Everything else below about **permanent copies** still holds: each device writes only its own files, and Yjs merges them.
+- Sign-in: Google Identity Services token client in a browser; `GoogleDriveAuthPlugin` (Google Play services `AuthorizationClient`) in the Android app. Tokens last about an hour and are renewed quietly; if that fails the app shows **Reconnect Google**.
+- Scopes: `openid`, `email`, `profile`, `drive.appdata`. Nothing else.
+- The Windows (Tauri) app still needs a desktop sign-in (loopback + PKCE with a Desktop client).
+- Shared notebooks (§9.9) need a new design based on Drive file sharing, without live cursors.
 
 ### 9.1 Two channels: live and permanent
 | Channel | Service | What it does | Speed |
@@ -1306,9 +1316,11 @@ All major decisions are made. Small choices still open:
 
 **Done in Phase 1 so far:** notebooks, sections and pages (create, rename, reorder, delete, Trash), the page editor, the main three-pane screen with a phone-sized layout, and a start screen for the local demo or Google. See the [Phase 1 checklist](#phase-1-mvp-write-on-laptop-see-it-on-phone-instantly-privately-7-weeks).
 
+**Done for version 8 (Drive-only):** Firebase removed from the app; Google sign-in without Firebase in the browser and natively on Android; a "Reconnect Google" banner; the project's own debug signing key; a new Google Cloud project `personal-notes-519210` with the Drive API on.
+
 **What's next:**
 1. **You:** review the design prototype and leave comments; then the design tokens are frozen.
-2. **You:** do the one-time Google Cloud + Firebase setup in [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md) (about 20 minutes, $0).
+2. **Finish the Google setup** in [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md): sign-in screen, the web and Android clients, `app/.env.local`. Then test laptop (browser) ↔ phone (APK).
 3. **You (optional):** install Rust (see [README](README.md)) so the Windows app can be built.
 4. Then: try the app on your real laptop and phone.
 5. Next Phase 1 steps that don't need the Google setup: checklists and the floating toolbar, Quick Notes, title search with recent pages and a home screen, then Canvas v1 (text boxes anywhere).
@@ -1326,3 +1338,4 @@ All major decisions are made. Small choices still open:
 | 5 | 2026-12-02 | **Instant sync** and **sharing and collaboration** moved from non-goals to goals. Added a Firebase Realtime Database live channel (free, no server of your own) for sub-second sync, presence and shared notebooks; Drive stays the permanent store and fallback. Sharing uses per-notebook keys, Viewer / Editor roles, live cursors and comments (§9.9, §10.7, §11.4). New Phase 4 for sharing; canvas and power moved to Phase 5, later items to Phase 6 |
 | 6 | 2026-12-02 | **Cost locked at $0:** no billing account or card anywhere; free limits are hard stops with automatic fallback to Drive-only sync; removed the paid-plan and cloud-AI options; AI now runs only on a free local model on the laptop; shared attachments capped at 5 MB; usage meter with an 80% warning (§18) |
 | 7 | 2026-12-02 | **Phase 0 started.** Design prototype built (9 screens, 4 themes); app scaffolded; encryption, sync engine and Firebase rules written and tested; setup guide in `docs/`. Plan changes: invites are keyed by room (`invites/{emailKey}/{roomId}`, §11.4); tests live in `app/tests/` (§13) |
+| 8 | 2026-12-31 | **Drive-only.** Firebase removed: no live channel, sync through Drive alone (about 5–10 s, §9.0). Google sign-in without Firebase: Google Identity Services in the browser, native Google Play services sign-in on Android. Sharing needs a redesign; desktop sign-in still to build. New Google Cloud project; setup guide rewritten |

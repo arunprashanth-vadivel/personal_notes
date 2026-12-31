@@ -1,6 +1,6 @@
 # Personal Notes
 
-A OneNote-style notes app for your Windows laptop and Android phone. Notes sync instantly and are end-to-end encrypted, through your own Google account, at $0. The full plan is in [PLAN.md](PLAN.md).
+A OneNote-style notes app for your Windows laptop and Android phone. Notes sync within seconds through your own Google Drive, end-to-end encrypted, at $0. The full plan is in [PLAN.md](PLAN.md).
 
 **Status:** Phase 1 started: notebooks, pages and the editor work in the local demo (see [PLAN.md §14](PLAN.md#14-roadmap-and-milestones)).
 
@@ -10,8 +10,8 @@ A OneNote-style notes app for your Windows laptop and Android phone. Notes sync 
 |---|---|
 | `design/prototype/` | Clickable design prototype: 25 screens (18 laptop, 7 phone) plus a shared sidebar and top bar, linked as one flow, with four themes. [Open it](https://claude.ai/artifact/RurNvG9ZTEQWYa7e72KztR) |
 | `app/` | The app: one React + TypeScript codebase, with a Windows shell (`src-tauri/`) and an Android shell (`android/`) |
-| `firebase/` | Security rules for the live channel, and emulator config |
-| `docs/google-cloud-setup.md` | One-time Google Cloud + Firebase setup (free, about 20 minutes) |
+| `firebase/` | Not used since plan version 8 (Drive-only); kept for reference |
+| `docs/google-cloud-setup.md` | One-time Google Cloud setup (free, about 15 minutes) |
 
 ## Run it
 
@@ -20,13 +20,12 @@ You need Node.js 22 or newer. From `app/`:
 ```sh
 npm install
 npm run dev          # http://localhost:5173. Open two tabs and click "Start local demo" in each
-npm test             # encryption + sync unit tests
-npm run test:rules   # Firebase security-rules tests on the local emulator (needs Java and the Firebase CLI)
+npm test             # encryption, sync and sign-in unit tests
 npx playwright test  # end-to-end tests in Microsoft Edge
 npm run build        # type-check + production build
 ```
 
-For the real laptop ↔ phone sync, first follow [docs/google-cloud-setup.md](docs/google-cloud-setup.md), then run `npm run dev:lan`.
+For the real laptop ↔ phone sync, first follow [docs/google-cloud-setup.md](docs/google-cloud-setup.md), then run `npm run dev` on the laptop and build the APK for the phone (Part F of the guide).
 
 ## Desktop and phone builds
 

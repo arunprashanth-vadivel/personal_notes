@@ -1,118 +1,72 @@
-# One-time Google setup (Firebase + Google Drive)
+# One-time Google setup (Google Drive only)
 
-About 20 minutes, done once. Everything here is on Google's **free** tiers.
+About 15 minutes, done once. Everything here is on Google's **free** tiers.
 
-> **$0 rule:** if any screen asks for a credit card, a billing account or an upgrade to the "Blaze" plan, **stop and cancel**. Nothing in this guide needs one. Without a billing account, Google cannot charge you.
+> **$0 rule:** if any screen asks for a credit card, a billing account, or to move the project to a paid ("Scaled") tier, **stop and cancel**. Nothing in this guide needs one. Without a billing account, Google cannot charge you. The Drive API's free Standard Tier needs no card, and a notes app uses a tiny fraction of its daily limits.
 
 What you'll end up with:
-- A free **Firebase** project, which gives you the live channel (Realtime Database) and Google sign-in.
-- The **Google Drive API** turned on in the same project, for the encrypted permanent copies.
-- An `app/.env.local` file holding the project's IDs. They aren't secrets.
+- A Google Cloud project with the **Google Drive API** turned on. Your encrypted notes live in the hidden app folder of your own Drive.
+- Two **sign-in clients**: one for the browser/laptop, one for the Android app.
+- An `app/.env.local` file holding the browser client ID. It isn't a secret.
+
+There is no Firebase and no server (PLAN.md §9, version 8).
 
 ---
 
-## Part A: Create the Firebase project
+## Part A: Create the project
 
-1. Open <https://console.firebase.google.com> and sign in with the Google account your notes will live in.
-2. Click **Create a project**.
-   - Name: `personal-notes` (any name works).
-   - **Turn off Google Analytics.** It isn't needed.
-   - Click **Create project**.
-3. In the bottom-left corner the plan should read **Spark (no-cost)**. Leave it that way.
+1. Open <https://console.cloud.google.com/projectcreate>, signed in with the Google account your notes will live in.
+2. Name: `Personal Notes`. Parent: **No organisation**. Click **Create**.
 
-This also creates a Google Cloud project with the same name. You'll use it in Part D.
+The project made on 2026-12-31 is `personal-notes-519210`.
 
-## Part B: Turn on the Realtime Database (the live channel)
+## Part B: Turn on the Drive API
 
-1. In the left menu, open **Build → Realtime Database → Create Database**.
-2. **Location:** choose the one closest to you (for India, **Singapore (asia-southeast1)**).
-3. **Security rules:** choose **Start in locked mode**, then click **Enable**.
-4. Copy the database URL shown at the top. It looks like `https://personal-notes-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app`.
+1. Open **APIs and services → Library**, search for **Google Drive API**, and click **Enable**.
 
-The real rules are uploaded from this repository in Part E.
+## Part C: The sign-in screen (Google Auth Platform)
 
-## Part C: Turn on Google sign-in and register the app
+1. Open **Google Auth Platform → Get started**.
+2. App name `Personal Notes`, support email: your own. **Audience: External.** Contact email: your own.
+3. Agree to the Google API Services User Data Policy and click **Create**.
+4. **Data access → Add or remove scopes:** add `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` and `.../auth/drive.appdata`. Save.
+5. **Audience → Publish app → In production.** In "Testing", Google signs you out every 7 days. Google may show an "unverified app" screen when you sign in: click **Advanced → Go to Personal Notes**. That's expected for an app only you use.
 
-1. Open **Build → Authentication → Get started**.
-2. On the **Sign-in method** tab, choose **Google**, switch it on, pick your support email, then click **Save**.
-3. Open **Settings → Authorized domains**. `localhost` is already listed. Keep it.
-4. Click the gear icon (**Project settings**), then **General → Your apps**, then the **Web** icon (`</>`).
-   - Nickname: `Personal Notes`.
-   - Leave **Firebase Hosting** off, then click **Register app**.
-   - Copy the `firebaseConfig` values (apiKey, authDomain, databaseURL, projectId, appId) into `app/.env.local` (see Part F).
+## Part D: Sign-in clients
 
-## Part D: Google Cloud (the same project): Drive API and OAuth
+In **Google Auth Platform → Clients → Create client**:
 
-1. Open <https://console.cloud.google.com> and pick **the same project** in the project picker at the top.
-2. Turn on the Drive API: go to **APIs & Services → Library**, search for **Google Drive API**, then click **Enable**.
-3. Open **Google Auth Platform**. (Older consoles call it "OAuth consent screen".) If it asks you to get started, fill in:
-   - **Branding:** app name `Personal Notes`, your email as the support and developer contact. **Don't upload a logo.** A logo would trigger a review by Google.
-   - **Audience:** user type **External**. Then click **Publish app** so the status reads **In production**.
-     - *Why:* apps left in "Testing" make you sign in again every 7 days.
-   - **Data Access → Add or remove scopes.** Add:
-     - `openid`
-     - `.../auth/userinfo.email`
-     - `.../auth/userinfo.profile`
-     - `.../auth/drive.appdata` (the hidden app folder only)
+1. **Web application**, name `Personal Notes web`.
+   - Authorised JavaScript origins: `http://localhost:5173`
+   - No redirect URIs. Copy the **Client ID**.
+2. **Android**, name `Personal Notes Android`.
+   - Package name: `com.personalnotes.app`
+   - SHA-1 certificate fingerprint of the project's debug key (`app/android/app/pn-debug.keystore`, git-ignored):
+     `16:67:82:C3:36:0B:BE:37:C0:39:D0:A7:03:63:94:57:D3:2E:92:6F`
+   - No ID to copy: Google recognises the app by its package name and key.
 
-     All four are **non-sensitive**, so Google doesn't need to review the app.
-4. **Clients.** Firebase already created a **Web client (auto created by Google Service)**. Open it and, under **Authorized JavaScript origins**, add:
-   - `http://localhost:5173`
-   - `https://localhost:5173`
+If you ever make a new debug key, read its SHA-1 with `cd app/android && .\gradlew.bat signingReport` and update the Android client.
 
-   Copy its **Client ID** into `VITE_GOOGLE_WEB_CLIENT_ID`.
-5. **Create client → Desktop app**, named `Personal Notes – Windows`. Copy its Client ID into `VITE_GOOGLE_DESKTOP_CLIENT_ID`. The Windows app uses it from Phase 1.
-6. The **Android client** comes later, in Phase 1. It needs the SHA-1 fingerprint of your app-signing key:
-   - package name `com.personalnotes.app`
-   - get the SHA-1 with `keytool -list -v -keystore <your keystore>`
+## Part E: Fill in `app/.env.local`
 
-## Part E: Upload the security rules
+Copy `app/.env.example` to `app/.env.local` and set:
 
-From a terminal in the project folder:
-
-```sh
-cd firebase
-firebase login                   # opens the browser once
-firebase use --add               # pick your project and type the alias: default
-firebase deploy --only database  # uploads database.rules.json
+```
+VITE_GOOGLE_WEB_CLIENT_ID=<the web client ID from Part D>
 ```
 
-You can test the rules any time without touching the real database: run `cd app && npm run test:rules`.
+`.env.local` is git-ignored. Never commit it.
 
-## Part F: Fill in `app/.env.local`
+## Part F: Try it, laptop ↔ phone
 
-Copy `app/.env.example` to `app/.env.local` and fill it in:
+1. **Laptop:** in `app`, run `npm run dev`, open <http://localhost:5173> in Edge, click **Sign in with Google** and create your notes passphrase. Save the recovery key somewhere safe.
+2. **Phone:** in `app`, run `npm run build`, `npx cap sync android`, then in `android` run `.\gradlew.bat assembleDebug "-Djava.net.preferIPv4Stack=true"`. Uninstall any older Personal Notes app first (its signing key was different), then install `android/app/build/outputs/apk/debug/app-debug.apk`.
+3. On the phone, sign in with the **same** Google account and unlock with the same passphrase.
+4. Type on one device: the change shows on the other within about 5–10 seconds.
 
-```ini
-VITE_FIREBASE_API_KEY=AIza...
-VITE_FIREBASE_AUTH_DOMAIN=personal-notes-xxxx.firebaseapp.com
-VITE_FIREBASE_DATABASE_URL=https://personal-notes-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app
-VITE_FIREBASE_PROJECT_ID=personal-notes-xxxx
-VITE_FIREBASE_APP_ID=1:1234567890:web:abc123
-VITE_GOOGLE_DESKTOP_CLIENT_ID=1234567890-xxxx.apps.googleusercontent.com
-VITE_GOOGLE_WEB_CLIENT_ID=1234567890-yyyy.apps.googleusercontent.com
-```
-
-`.env.local` is git-ignored. These values identify your project but grant no access by themselves: the security rules and the encryption protect your notes.
-
-## Part G: Try the spike, laptop ↔ phone
-
-1. On the laptop, run `cd app && npm run dev:lan`. It prints an address like `https://192.168.1.20:5173`.
-2. In the Firebase console, open **Authentication → Settings → Authorized domains** and add that IP address (`192.168.1.20`).
-   - If Firebase won't accept an IP address there, use the two-tab demo below for now. Phase 1's Android app signs in natively and doesn't need this step.
-3. On the laptop, open `https://localhost:5173` and accept the certificate warning. Click **Sign in with Google**, create your notes passphrase, and save the recovery key it shows.
-4. On the phone, on the same Wi-Fi, open `https://192.168.1.20:5173`.
-   - Accept the certificate warning. It's your own laptop's self-signed certificate.
-   - Sign in with the same Google account and enter the passphrase.
-5. Type on either device. The other one updates in well under a second.
-   - To test the fallback, click **Turn live channel off**: changes then travel through Drive.
-
-No Google account handy? Open `http://localhost:5173` in two tabs and click **Start local demo** in both. It uses the same encryption and sync engine.
+The Windows app (Tauri) needs its own desktop sign-in, which isn't built yet; use the browser on the laptop for now.
 
 ## Checking that it's still $0
 
-- **Firebase console:** the bottom-left still shows **Spark**.
-  - **Usage and billing** shows Realtime Database storage and downloads.
-  - Personal use is a few percent of the free 1 GB stored and 10 GB/month downloaded.
-- **Google Cloud console → Billing:** "This project has no billing account". Don't link one.
-- If a free limit were ever reached, Firebase pauses the over-limit service until the limit resets; it never bills you. The app falls back to Drive-only sync (5–15 s).
+- **Billing** in the Cloud console should say the project has **no billing account**.
+- **APIs and services → Google Drive API → Quotas** shows your usage against the free Standard Tier.
